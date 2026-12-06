@@ -105,6 +105,8 @@ a{color:inherit}
 .tabs button[aria-selected=true] small{color:rgba(255,255,255,.82)}
 .tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .tabs small{font-size:13px;font-weight:500;color:var(--mute);margin-left:6px}
+.tabs .wrap.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px);mask-image:linear-gradient(90deg,transparent,#000 22px)}.tabs .wrap.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}.tabs .wrap.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 26px),transparent)}
+.tabs .wrap::-webkit-scrollbar{display:none}
 .panel{padding:0 max(5vw,20px) 40px;border-top:3px solid var(--acc);margin-top:-1px}
 .panel[hidden]{display:none}
 .sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 56px;padding:48px 0;border-top:1px solid var(--line)}
@@ -113,7 +115,7 @@ a{color:inherit}
 .side p{margin:10px 0 0;color:var(--mute);font-size:15px;line-height:1.6}
 @media(min-width:901px){.side.stick{position:sticky;top:96px;align-self:start}}
 @media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr);padding:40px 0}}
-@media(max-width:600px){.tabs button{padding:0 12px;font-size:15px;gap:7px}.tabs small{display:none}.sec{padding:30px 0;gap:14px}.side h2{font-size:22px}.side p{font-size:14px;margin-top:6px}}
+@media(max-width:600px){.tabs .wrap{gap:4px}.tabs button{padding:0 10px;font-size:15px;gap:7px}.tabs small{display:none}.sec{padding:30px 0;gap:14px}.side h2{font-size:22px}.side p{font-size:14px;margin-top:6px}}
 </style>
 <nav class="tabs" aria-label="홈페이지 탭"><div class="wrap" role="tablist">
   <button role="tab" id="t-about" aria-controls="about" aria-selected="true">소개</button>
@@ -136,13 +138,13 @@ a{color:inherit}
 .cv li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:2px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
 .cv li:first-child{border-top:1px solid var(--ink)}
 .cv .y{font-family:var(--sans);font-weight:600;color:var(--acc);font-size:15px;letter-spacing:.01em;padding-top:1px}
-.cv .early{font-family:Pretendard,system-ui,sans-serif;font-size:11.5px;font-weight:500;color:var(--mute);margin-left:6px;letter-spacing:-.01em}
+.cv .early{font-family:Pretendard,system-ui,sans-serif;font-size:12px;font-weight:500;color:var(--mute);margin-left:6px;letter-spacing:-.01em}
 .cv b{font-weight:600;font-size:17px;line-height:1.55;margin-right:14px;letter-spacing:-.01em}
 .cv span{color:var(--mute);font-size:15px;display:inline-block}
-.ol{color:inherit;text-decoration:none;transition:color .2s}.ol::after{content:"";display:inline-block;width:14px;height:14px;margin-left:6px;vertical-align:-1px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7'%3E%3Cpath d='M8 4H4.5A1.5 1.5 0 0 0 3 5.5v10A1.5 1.5 0 0 0 4.5 17h10a1.5 1.5 0 0 0 1.5-1.5V12M11 3h6v6M17 3l-8 8'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7'%3E%3Cpath d='M8 4H4.5A1.5 1.5 0 0 0 3 5.5v10A1.5 1.5 0 0 0 4.5 17h10a1.5 1.5 0 0 0 1.5-1.5V12M11 3h6v6M17 3l-8 8'/%3E%3C/svg%3E") center/contain no-repeat}
+.ol{color:inherit;text-decoration:none;transition:color .2s}.ol::after{content:"\2060";display:inline;padding-left:20px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7'%3E%3Cpath d='M8 4H4.5A1.5 1.5 0 0 0 3 5.5v10A1.5 1.5 0 0 0 4.5 17h10a1.5 1.5 0 0 0 1.5-1.5V12M11 3h6v6M17 3l-8 8'/%3E%3C/svg%3E") right 50%/14px 14px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7'%3E%3Cpath d='M8 4H4.5A1.5 1.5 0 0 0 3 5.5v10A1.5 1.5 0 0 0 4.5 17h10a1.5 1.5 0 0 0 1.5-1.5V12M11 3h6v6M17 3l-8 8'/%3E%3C/svg%3E") right 50%/14px 14px no-repeat}
 .ol:hover{color:var(--acc)}.ol:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.ct .ol{border:0}.ct .ol::after{background:#a9d0b5;width:13px;height:13px}.ct .ol:hover{color:#a9d0b5}
-.soc .ol::after{width:12px;height:12px;margin-left:5px}
+.ct .ol{border:0}.ct .ol::after{background:#a9d0b5;padding-left:19px;-webkit-mask-size:13px 13px;mask-size:13px 13px}.ct .ol:hover{color:#a9d0b5}
+.soc .ol::after{padding-left:17px;-webkit-mask-size:12px 12px;mask-size:12px 12px}
 .sub{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;margin:36px 0 12px}
 .sub:first-child{margin-top:0}
 .sub .hex{width:11px;height:10px}
@@ -155,7 +157,7 @@ a{color:inherit}
  .soc li{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-size:14px;line-height:1.3}
  .cv li{grid-template-columns:5.6em minmax(0,1fr);gap:2px 14px;padding:13px 0}
  .cv .y{font-size:13.5px;padding-top:2px}
- .cv .early{display:block;margin:3px 0 0;font-size:11px}
+ .cv .early{display:block;margin:3px 0 0;font-size:12px}
  .cv b{font-size:15.5px;margin-right:8px}
  .cv span{font-size:13.5px}
  .sub{margin:28px 0 10px;font-size:15px}
@@ -230,6 +232,7 @@ a{color:inherit}
 .refs .y{font-family:var(--sans);font-weight:600;color:var(--acc);font-size:15px;letter-spacing:.01em;font-variant-numeric:tabular-nums}
 .refs b{display:block;font-weight:600;font-size:17px;line-height:1.6;letter-spacing:-.01em}
 .refs .orig{color:inherit;text-decoration:none;background-image:linear-gradient(color-mix(in srgb,var(--acc) 45%,transparent),color-mix(in srgb,var(--acc) 45%,transparent));background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .25s,color .2s}
+i.nw{font-style:normal;white-space:nowrap}
 .refs .orig:hover{color:var(--acc);background-size:100% 1px}
 .refs .orig svg{width:14px;height:14px;margin-left:6px;vertical-align:-1px;color:var(--acc)}
 .refs .orig:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -378,7 +381,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ICO='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="1.5"/><path d="M13.5 6.5V4.5a1 1 0 0 0-1-1h-8a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h2"/></svg>',OK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>';
 const LINKS={"축소사회 대응을 위한 지역과학기술혁신 방안": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=1155&cateCont=A0201", "지방소멸 시대 미래이슈와 정책적 시사점": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=1176&cateCont=A0202", "지역 주도 과학기술혁신 기반 국가혁신성장 개념 연구": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=304&cateCont=A0203", "국가난제 해결을 위한 과학기술 관점의 경제·사회 시스템 혁신전략 연구(5차년도): 지역난제 해결을 위한 지역 수월성 프로그램 구상": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=312&cateCont=A0203", "신산업의 지역 뿌리내림 촉진방안 연구": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=1000&cateCont=A0201", "정부 지역혁신계획의 체계성 제고 방안": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=1017&cateCont=A0201", "국가난제 해결을 위한 과학기술 관점의 경제·사회 시스템 혁신전략 연구(2차년도): 제3권 지역 분야 난제": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=960&cateCont=A0201", "국가균형성장을 위한 '운동장 넓게 쓰기'": "https://www.stepi.re.kr/site/stepiko/PeriodicReportView.do?reIdx=71&cateCont=A0505", "Regional R&D efficiency in Korea from static and dynamic perspectives": "https://doi.org/10.1080/00343404.2014.984670", "Philosophical insights in system modelling: an application to the field of innovation system": "https://doi.org/10.1504/IJEBR.2015.069681", "An analysis of regional innovation processes using operational research tools: The case of South Korea": "https://doi.org/10.82444/warw.33686521","국가혁신시스템은 코로나19 시대에 올바른 해법을 제공하는가?":"files/fh44-2020-han-nis-covid19.pdf","국가미래 설계를 위한 지역주도 과학기술혁신의 한계와 선결과제":"files/fh43-2019-han-regional-sti.pdf","지역혁신을 위한 지역R&D 개선방향":"https://www.kedi.re.kr/khome/main/journal/selectJournalForm.do?plNum0=15354","사람 중심의 5극3특 균형성장을 위한 산학연 지역거점 육성 방안":"https://www.kicox.or.kr/boardDetail/1107?bbsSeq=48835&pageIndex=1&searchCategory=&searchType=title&searchText=","지방과학기술주권시대, 우리는 준비되어 있나?":"https://star.pusan.ac.kr/star/13258/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc3RhciUyRjE3MDklMkYxMDEwMDA2JTJGYXJ0Y2xWaWV3LmRvJTNGcGFnZSUzRDElMjZmaW5kVHlwZSUzRHNqJTI2ZmluZFdvcmQlM0QlRUMlQjQlOUQlRUMlODQlOUMlMjZmaW5kQ2xTZXElM0QlMjZmaW5kT3Bud3JkJTNEJTI2cmdzQmduZGVTdHIlM0QlMjZyZ3NFbmRkZVN0ciUzRCUyNnBhc3N3b3JkJTNEJTI2"};
 const LNK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 4H4.5A1.5 1.5 0 0 0 3 5.5v10A1.5 1.5 0 0 0 4.5 17h10a1.5 1.5 0 0 0 1.5-1.5V12M11 3h6v6M17 3l-8 8"/></svg>';
-const row=(y,title,meta,cite,metaHtml)=>`<li><div class="y num">${y}</div><div><b>${LINKS[title]?`<a class="orig" href="${esc(LINKS[title])}" target="_blank" rel="noopener">${esc(title)}${LNK}</a>`:esc(title)}</b><span>${metaHtml||esc(meta)}</span></div><button class="cp" type="button" title="인용 복사" aria-label="인용 복사" data-cite="${esc(cite)}">${ICO}</button></li>`;
+const glue=(t,ic)=>esc(t).replace(/(\S+)$/,'<i class="nw">$1'+ic+'</i>');
+const row=(y,title,meta,cite,metaHtml)=>`<li><div class="y num">${y}</div><div><b>${LINKS[title]?`<a class="orig" href="${esc(LINKS[title])}" target="_blank" rel="noopener">${glue(title,LNK)}</a>`:esc(title)}</b><span>${metaHtml||esc(meta)}</span></div><button class="cp" type="button" title="인용 복사" aria-label="인용 복사" data-cite="${esc(cite)}">${ICO}</button></li>`;
 const grp=(name,items)=>`<div class="grp"><h3 class="gh">${name}<small>${items.length}건</small></h3><ul class="refs">${items.join('')}</ul></div>`;
 const match=(q,...f)=>!q||f.join(' ').toLowerCase().includes(q);
 
@@ -436,7 +440,7 @@ const PRESS=[
 const EXTI='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 4H4.5A1.5 1.5 0 0 0 3 5.5v10A1.5 1.5 0 0 0 4.5 17h10a1.5 1.5 0 0 0 1.5-1.5V12M11 3h6v6M17 3l-8 8"/></svg>';
 const renderPress=()=>{
  const q=document.getElementById('q-press').value.trim().toLowerCase();
- const h=PRESS.filter(r=>!q||r.join(' ').toLowerCase().includes(q)).map(([m,d,t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><span><span class="src">${esc(m)}(<i>${esc(d)}</i>),</span> <span class="tt">${esc(t)}${EXTI}</span></span></a></li>`).join('');
+ const h=PRESS.filter(r=>!q||r.join(' ').toLowerCase().includes(q)).map(([m,d,t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><span><span class="src">${esc(m)}(<i>${esc(d)}</i>),</span> <span class="tt">${glue(t,EXTI)}</span></span></a></li>`).join('');
  document.getElementById('press-out').innerHTML=h||'<li class="none">검색 결과가 없습니다.</li>';
 };
 const nRep=INT.length+EXT.length,nPub=MS.length+AR.length+TH.length;
@@ -520,7 +524,12 @@ const show=(id,scroll)=>{
  document.body.dataset.tab=id;
  TABS.forEach(t=>{document.getElementById(t).hidden=t!==id;document.getElementById('t-'+t).setAttribute('aria-selected',t===id)});
  if(scroll&&tabsBar.getBoundingClientRect().top<=0)window.scrollTo({top:tabsBar.offsetTop});
+ const sel=document.getElementById('t-'+id),tw=sel.parentElement;
+ if(tw.scrollWidth>tw.clientWidth){const l=sel.offsetLeft-tw.offsetLeft,r=l+sel.offsetWidth;if(l<tw.scrollLeft+24||r>tw.scrollLeft+tw.clientWidth-24)tw.scrollTo({left:Math.max(0,l-(tw.clientWidth-sel.offsetWidth)/2),behavior:scroll?'smooth':'auto'})}
+ fade();
 };
+const fade=()=>{const tw=document.querySelector('.tabs .wrap');if(!tw)return;const m=tw.scrollWidth-tw.clientWidth;tw.classList.toggle('fl',m>2&&tw.scrollLeft>2);tw.classList.toggle('fr',m>2&&tw.scrollLeft<m-2)};
+document.querySelector('.tabs .wrap').addEventListener('scroll',fade,{passive:true});window.addEventListener('resize',fade);
 TABS.forEach(t=>document.getElementById('t-'+t).addEventListener('click',()=>{
  if(location.hash!=='#'+t){try{history.replaceState(null,'','#'+t)}catch(e){}}
  show(t,true);
