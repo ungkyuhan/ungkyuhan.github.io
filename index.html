@@ -55,7 +55,8 @@ a{color:inherit}
 .ct li{white-space:nowrap}
 .ct li.addr{white-space:normal;flex-basis:100%;color:rgba(255,255,255,.82)}
 .ct li.aff{display:flex;flex-basis:100%;color:rgba(255,255,255,.92);font-weight:500}
-.ct li span{color:rgba(255,255,255,.55);margin-right:10px}
+.ct li>span:first-child{color:rgba(255,255,255,.55);margin-right:10px}
+.ct .v{color:#fff}
 .ct a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
 .ct a:hover{border-color:#fff}
 .mapf{grid-area:map;position:relative;height:330px;margin:0;align-self:center}
@@ -72,7 +73,7 @@ a{color:inherit}
  .name .role{font-size:15.5px;margin-top:10px}
  .lead{font-size:15.5px;line-height:1.8;margin-top:16px}
  .ct{display:grid;grid-template-columns:3em minmax(0,1fr);gap:6px 10px;margin-top:18px;font-size:14px}
- .ct li,.ct li.aff{display:contents}.ct li span{margin:0}
+ .ct li,.ct li.aff{display:contents}.ct li>span:first-child{margin:0}
  .bar{padding:14px 0}.bar .logo{height:26px}
 }
 </style>
@@ -86,7 +87,7 @@ a{color:inherit}
     </div>
     <div class="txt">
       <p class="lead">지역혁신, 지역과학기술, 지역R&amp;D, 지역신산업, 지역거버넌스 등에 관한 정책연구를 하며 중앙정부와 지방자치단체의 지역 과학기술정책 자문과 평가 등에 참여하고 있습니다.</p>
-      <ul class="ct"><li class="aff"><span>소속</span><div><a class="ol" href="https://www.stepi.re.kr" target="_blank" rel="noopener">과학기술정책연구원</a> 시스템혁신본부</div></li><li><span>전화</span><a class="num" href="tel:+82442872102">044-287-2102</a></li><li><span>이메일</span><a class="num" href="mailto:ukhan@stepi.re.kr">ukhan@stepi.re.kr</a></li><li class="addr"><span>주소</span>(30147) 세종특별자치시 시청대로 370 세종국책연구단지 과학·인프라동 5~7층</li></ul>
+      <ul class="ct"><li class="aff"><span>소속</span><div><a class="ol" href="https://www.stepi.re.kr" target="_blank" rel="noopener">과학기술정책연구원</a> 시스템혁신본부</div></li><li><span>전화</span><span class="num v">044-287-2102</span></li><li><span>이메일</span><span class="num v">ukhan@stepi.re.kr</span></li><li class="addr"><span>주소</span>(30147) 세종특별자치시 시청대로 370 세종국책연구단지 과학·인프라동 5~7층</li></ul>
     </div>
     <figure class="mapf" id="map" aria-label="대한민국 모든 시·도가 서로 이웃 지역과 연결된 지역과학기술 연결망"></figure>
   </div>
@@ -174,7 +175,7 @@ a{color:inherit}
       <li><div class="y num">2015</div><div><b>(英) <a class="ol" href="https://www.wbs.ac.uk" target="_blank" rel="noopener">Warwick Business School</a></b><span>경영학 박사(지역과학기술혁신시스템)</span></div></li>
       <li><div class="y num">2010</div><div><b>(英) <a class="ol" href="https://warwick.ac.uk" target="_blank" rel="noopener">Warwick University</a></b><span>국제기술경영학 석사(클러스터)</span></div></li>
       <li><div class="y num">2006<small class="early">조기졸업</small></div><div><b><a class="ol" href="https://www.skku.edu" target="_blank" rel="noopener">성균관대학교 일반대학원</a></b><span>산업공학 석사(기술경영)</span></div></li>
-      <li><div class="y num">2005</div><div><b><a class="ol" href="https://www.skku.edu" target="_blank" rel="noopener">성균관대학교</a></b><span>시스템경영공학 학사(R&amp;D경영)</span></div></li>
+      <li><div class="y num">2005</div><div><b><a class="ol" href="https://sme.skku.edu" target="_blank" rel="noopener">성균관대학교 시스템경영공학과</a></b><span>시스템경영공학 학사(R&amp;D경영)</span></div></li>
     </ul>
   </div>
 
@@ -188,17 +189,17 @@ a{color:inherit}
       </ul>
       <h3 class="sub"><i class="hex"></i>정부 및 지자체 자문·평가</h3>
       <ul class="cv">
-        <li><div class="y num">2026 – 현재</div><div><b><a class="ol" href="https://www.opm.go.kr" target="_blank" rel="noopener">국무조정실</a> 5극3특 국토대전환 전문가 지원단 자문위원</b></div></li>
-        <li><div class="y num">2025 – 현재</div><div><b>대통령 직속 <a class="ol" href="https://www.balance.go.kr" target="_blank" rel="noopener">지방시대위원회</a> 평가자문단 평가위원</b></div></li>
-        <li><div class="y num">2025 – 현재</div><div><b><a class="ol" href="https://www.busan.go.kr" target="_blank" rel="noopener">부산광역시</a> 과학기술진흥위원회 운영위원회 위원</b></div></li>
-        <li><div class="y num">2025</div><div><b><a class="ol" href="https://www.msit.go.kr" target="_blank" rel="noopener">과학기술정보통신부</a> 제7회 과학기술예측조사 미래전망위원회 자문위원</b></div></li>
+        <li><div class="y num">2026 – 현재</div><div><b>국무조정실 5극3특 국토대전환 전문가 지원단 자문위원</b></div></li>
+        <li><div class="y num">2025 – 현재</div><div><b>대통령 직속 지방시대위원회 평가자문단 평가위원</b></div></li>
+        <li><div class="y num">2025 – 현재</div><div><b>부산광역시 과학기술진흥위원회 운영위원회 위원</b></div></li>
+        <li><div class="y num">2025</div><div><b>과학기술정보통신부 제7회 과학기술예측조사 미래전망위원회 자문위원</b></div></li>
         <li><div class="y num">2022</div><div><b>제2차 부산과학기술진흥종합계획 수립위원회 과학기술·산업 분과위원회 위원</b></div></li>
-        <li><div class="y num">2020 – 2022</div><div><b><a class="ol" href="https://www.gg.go.kr" target="_blank" rel="noopener">경기도</a> 기술개발사업 평가위원</b></div></li>
+        <li><div class="y num">2020 – 2022</div><div><b>경기도 기술개발사업 평가위원</b></div></li>
       </ul>
       <h3 class="sub"><i class="hex"></i>강의</h3>
       <ul class="cv">
-        <li><div class="y num">2021</div><div><b><a class="ol" href="https://www.cnu.ac.kr" target="_blank" rel="noopener">충남대학교 국가정책대학원</a> 출강</b></div></li>
-        <li><div class="y num">2017 – 2018</div><div><b><a class="ol" href="https://www.pknu.ac.kr" target="_blank" rel="noopener">국립부경대학교 과학기술정책대학원</a> 출강</b></div></li>
+        <li><div class="y num">2021</div><div><b>충남대학교 국가정책대학원 출강</b></div></li>
+        <li><div class="y num">2017 – 2018</div><div><b>국립부경대학교 과학기술정책대학원 출강</b></div></li>
       </ul>
     </div>
   </div>
