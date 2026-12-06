@@ -542,7 +542,7 @@ show(location.hash.slice(1));
  const box=document.getElementById('visits');
  const show=(id,v)=>{const el=document.getElementById('v-'+id);if(el&&Number.isFinite(v))el.textContent=v.toLocaleString('ko-KR')};
  const call=async(op,key)=>{const r=await fetch(`${API}/${op}/${NS}/${key}`,{cache:'no-store'});if(!r.ok)throw 0;return (await r.json()).value};
- const run=async op=>{try{const v=await Promise.all(Object.entries(keys).map(([id,key])=>call(op,key).then(n=>[id,n])));v.forEach(([id,n])=>show(id,n));box.hidden=false}catch(e){}};
+ const run=async op=>{try{const t=await call(op,keys.t);const d=await call(op,keys.d);show('d',d);show('t',Math.max(t,d));box.hidden=false}catch(e){}};
  if(/github\.io$/.test(location.hostname)){run('hit');setInterval(()=>{if(!document.hidden)run('get')},60000)}
 }
 </script>
