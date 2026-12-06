@@ -15,7 +15,7 @@
    COLOUR 짙은 녹회색 표지, 흰 지면, 탭마다 토지이용계획도 색(녹지·주거·농지·공업)
    TYPE Noto Serif KR(제목·숫자) + Pretendard(본문), 크기 4단계
    LAYOUT 표지(초상·이름·지도·지표) → 탭 → 좌측 소제목 열 + 우측 본문 열 */
-:root{color-scheme:light dark;--paper:light-dark(#ffffff,#111513);--ink:light-dark(#1b1f1c,#e9ece8);--mute:light-dark(#5c625d,#9ba39c);--line:light-dark(#e3e5e0,#262d29);--navy:light-dark(#1f2e29,#131d19);--serif:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;--c-about:light-dark(#2f6b4f,#86c9a5);--c-reports:light-dark(#ad4f2b,#f0976f);--c-publications:light-dark(#8f6c12,#e3c26a);--c-press:light-dark(#2a6a86,#86c3dc);--c-videos:light-dark(#5a4889,#b6a5e8);--acc:var(--c-about);--soft:color-mix(in srgb,var(--acc) 8%,var(--paper))}
+:root{color-scheme:light dark;--paper:light-dark(#ffffff,#111513);--ink:light-dark(#1b1f1c,#e9ece8);--mute:light-dark(#5c625d,#9ba39c);--line:light-dark(#e3e5e0,#262d29);--navy:light-dark(#1f2e29,#131d19);--serif:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;--sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;--c-about:light-dark(#2f6b4f,#86c9a5);--c-reports:light-dark(#ad4f2b,#f0976f);--c-publications:light-dark(#946519,#e6c06e);--c-press:light-dark(#2a6a86,#86c3dc);--c-videos:light-dark(#5a4889,#b6a5e8);--acc:var(--c-about);--soft:color-mix(in srgb,var(--acc) 8%,var(--paper))}
 :root[data-theme=light]{color-scheme:light}
 body[data-tab=reports]{--acc:var(--c-reports)}body[data-tab=publications]{--acc:var(--c-publications)}body[data-tab=press]{--acc:var(--c-press)}body[data-tab=videos]{--acc:var(--c-videos)}
 body{--soft:color-mix(in srgb,var(--acc) 8%,var(--paper))}:root[data-theme=dark]{color-scheme:dark}
@@ -50,7 +50,7 @@ a{color:inherit}
 .name .role{font-size:18px;font-weight:600;margin:16px 0 0}
 .name .role span{white-space:nowrap;font-weight:400;color:rgba(255,255,255,.72)}
 .txt{grid-area:txt;align-self:start}
-.lead{font-family:var(--serif);font-weight:500;font-size:17px;line-height:1.85;color:rgba(255,255,255,.88);margin:22px 0 0}
+.lead{font-family:var(--serif);font-weight:500;font-size:17px;line-height:1.85;color:rgba(255,255,255,.9);margin:22px 0 0;text-indent:-.5em}
 .ct{display:flex;flex-wrap:wrap;gap:6px 32px;margin:24px 0 0;padding:0;list-style:none;font-size:15px}
 .ct li{white-space:nowrap}
 .ct li.addr{white-space:normal;flex-basis:100%;color:rgba(255,255,255,.82)}
@@ -135,9 +135,9 @@ a{color:inherit}
 .cv{list-style:none;margin:0;padding:0}
 .cv li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:2px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
 .cv li:first-child{border-top:1px solid var(--ink)}
-.cv .y{font-family:var(--serif);font-weight:500;color:var(--acc);font-size:16px}
+.cv .y{font-family:var(--sans);font-weight:600;color:var(--acc);font-size:15px;letter-spacing:.01em;padding-top:1px}
 .cv .early{font-family:Pretendard,system-ui,sans-serif;font-size:11.5px;font-weight:500;color:var(--mute);margin-left:6px;letter-spacing:-.01em}
-.cv b{font-weight:600;font-size:17px;line-height:1.55;margin-right:14px}
+.cv b{font-weight:600;font-size:17px;line-height:1.55;margin-right:14px;letter-spacing:-.01em}
 .cv span{color:var(--mute);font-size:15px;display:inline-block}
 .ol{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 30%,transparent);text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color .2s,color .2s}
 .ol:hover{color:var(--acc);text-decoration-color:currentColor}
@@ -213,7 +213,7 @@ a{color:inherit}
 <style>
 .ctl{display:flex;flex-direction:column;gap:12px;margin-top:22px}
 .seg{display:flex;gap:2px;border:1px solid var(--line);border-radius:6px;padding:3px;background:var(--soft)}
-.seg button{flex:1;border:0;background:none;color:var(--mute);font-family:inherit;font-size:15px;font-weight:600;min-height:40px;padding:0 10px;border-radius:4px;cursor:pointer;white-space:nowrap}
+.seg button{flex:1;border:0;background:none;color:var(--mute);font-family:inherit;font-size:14px;font-weight:600;min-height:38px;padding:0 6px;border-radius:4px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--acc);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 #seg-pub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:900px){#seg-pub{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -226,13 +226,13 @@ a{color:inherit}
 .refs{list-style:none;margin:0;padding:0}
 .refs li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:4px 18px;padding:20px 12px;margin:0 -12px;border-bottom:1px solid var(--line);align-items:baseline;border-radius:4px}
 .refs li:hover{background:var(--soft)}
-.refs .y{font-family:var(--serif);font-weight:500;color:var(--acc);font-size:17px}
-.refs b{display:block;font-weight:600;font-size:17px;line-height:1.6}
-.refs .orig{color:inherit;text-decoration:none;background-image:linear-gradient(color-mix(in srgb,var(--acc) 45%,transparent),color-mix(in srgb,var(--acc) 45%,transparent));background-size:100% 1px;background-repeat:no-repeat;background-position:0 100%}
-.refs .orig:hover{color:var(--acc)}
+.refs .y{font-family:var(--sans);font-weight:600;color:var(--acc);font-size:15px;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.refs b{display:block;font-weight:600;font-size:17px;line-height:1.6;letter-spacing:-.01em}
+.refs .orig{color:inherit;text-decoration:none;background-image:linear-gradient(color-mix(in srgb,var(--acc) 45%,transparent),color-mix(in srgb,var(--acc) 45%,transparent));background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .25s,color .2s}
+.refs .orig:hover{color:var(--acc);background-size:100% 1px}
 .refs .orig svg{width:14px;height:14px;margin-left:6px;vertical-align:-1px;color:var(--acc)}
 .refs .orig:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.refs span{display:block;color:var(--mute);font-size:14.5px;margin-top:4px}
+.refs span{display:block;color:var(--mute);font-size:14.5px;margin-top:5px}
 .refs em{font-style:italic}
 .refs .nw{font-style:normal;white-space:nowrap}
 .cp{display:inline-grid;place-items:center;width:36px;height:36px;border:1px solid transparent;background:none;color:var(--mute);border-radius:4px;cursor:pointer;padding:0}
@@ -242,7 +242,7 @@ a{color:inherit}
 .cp.ok{color:var(--acc)}
 .none{color:var(--mute);padding:24px 0}
 @media(max-width:900px){.ctl{flex-direction:row;flex-wrap:wrap}.seg{flex:1 1 280px}.find{flex:1 1 220px;width:auto}}
-@media(max-width:600px){.refs li{grid-template-columns:3.4em minmax(0,1fr) auto;gap:4px 12px}}
+@media(max-width:600px){.refs li{grid-template-columns:3em minmax(0,1fr) auto;gap:4px 10px;padding:16px 8px;margin:0 -8px}.refs .y{font-size:14px}.refs b{font-size:16px;line-height:1.55}.refs span{font-size:13.5px;overflow-wrap:break-word}.cp{width:30px;height:30px}.cp svg{width:15px;height:15px}.plist .tt{font-size:15.5px}.plist .src{font-size:14px}.plist .src i{font-size:13px}.cap b{font-size:16px}.gh{font-size:20px}}
 </style>
 <section class="panel" id="reports" role="tabpanel" aria-labelledby="t-reports" hidden><div class="wrap">
   <div class="sec">
@@ -286,7 +286,7 @@ a{color:inherit}
 .pl::after{content:"";position:absolute;left:22px;top:18px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
 .vc:hover .pl{background:var(--acc);border-color:var(--acc)}
 .cap{margin-top:14px;border-top:2px solid var(--ink);padding-top:12px}
-.cap b{display:block;font-weight:600;font-size:17px}
+.cap b{display:block;font-weight:600;font-size:17px;letter-spacing:-.01em;line-height:1.55}
 .cap span{color:var(--mute);font-size:14.5px}
 @media(max-width:600px){.vgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -296,9 +296,9 @@ a{color:inherit}
 .plist a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:17px 12px;margin:0 -12px;border-radius:4px;text-decoration:none}
 .plist a:hover{background:var(--soft)}
 .plist a:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
-.plist .src{font-weight:600;color:var(--acc);margin-right:4px;white-space:nowrap}
-.plist .src i{font-style:normal;font-family:var(--serif);font-weight:500;font-variant-numeric:tabular-nums}
-.plist .tt{font-weight:600;font-size:16.5px;line-height:1.6}
+.plist .src{font-weight:600;color:var(--acc);margin-right:6px;white-space:nowrap;font-size:15px}
+.plist .src i{font-style:normal;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums;font-size:14px}
+.plist .tt{font-weight:600;font-size:16.5px;line-height:1.6;letter-spacing:-.01em}
 .plist svg{width:15px;height:15px;color:var(--mute)}
 .plist a:hover svg{color:var(--acc)}
 </style>
