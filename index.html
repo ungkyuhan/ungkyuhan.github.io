@@ -294,14 +294,14 @@ a{color:inherit}
 <style>
 .plist{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .plist li{border-bottom:1px solid var(--line)}
-.plist a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:17px 12px;margin:0 -12px;border-radius:4px;text-decoration:none}
+.plist a{display:block;padding:17px 12px;margin:0 -12px;border-radius:4px;text-decoration:none}
 .plist a:hover{background:var(--soft)}
 .plist a:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .plist .src{font-weight:600;color:var(--acc);margin-right:6px;white-space:nowrap;font-size:15px}
 .plist .src i{font-style:normal;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums;font-size:14px}
 .plist .tt{font-weight:600;font-size:16.5px;line-height:1.6;letter-spacing:-.01em}
-.plist svg{width:15px;height:15px;color:var(--mute)}
-.plist a:hover svg{color:var(--acc)}
+.plist svg{width:14px;height:14px;margin-left:6px;vertical-align:-1px;color:var(--acc)}
+.plist a:hover .tt{color:var(--acc)}
 </style>
 <section class="panel" id="press" role="tabpanel" aria-labelledby="t-press" hidden><div class="wrap">
   <div class="sec">
@@ -436,7 +436,7 @@ const PRESS=[
 const EXTI='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 4H4.5A1.5 1.5 0 0 0 3 5.5v10A1.5 1.5 0 0 0 4.5 17h10a1.5 1.5 0 0 0 1.5-1.5V12M11 3h6v6M17 3l-8 8"/></svg>';
 const renderPress=()=>{
  const q=document.getElementById('q-press').value.trim().toLowerCase();
- const h=PRESS.filter(r=>!q||r.join(' ').toLowerCase().includes(q)).map(([m,d,t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><span><span class="src">${esc(m)}(<i>${esc(d)}</i>),</span> <span class="tt">${esc(t)}</span></span>${EXTI}</a></li>`).join('');
+ const h=PRESS.filter(r=>!q||r.join(' ').toLowerCase().includes(q)).map(([m,d,t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><span><span class="src">${esc(m)}(<i>${esc(d)}</i>),</span> <span class="tt">${esc(t)}${EXTI}</span></span></a></li>`).join('');
  document.getElementById('press-out').innerHTML=h||'<li class="none">검색 결과가 없습니다.</li>';
 };
 const nRep=INT.length+EXT.length,nPub=MS.length+AR.length+TH.length;
