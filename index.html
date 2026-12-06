@@ -46,12 +46,14 @@ a{color:inherit}
 .name{grid-area:name;align-self:end}
 .name h1{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;font-family:var(--serif);font-weight:700;font-size:clamp(40px,5vw,60px);letter-spacing:-.01em;line-height:1.1}
 .name .en{font-family:"Times New Roman",Times,"Liberation Serif",serif;font-style:italic;font-weight:400;font-size:.5em;letter-spacing:0;color:rgba(255,255,255,.78)}
+.name .org{font-size:15px;font-weight:600;letter-spacing:.02em;color:#a9d0b5;margin:0 0 14px}
 .name .role{font-size:18px;font-weight:600;margin:16px 0 0}
-.name .role span{font-weight:400;color:rgba(255,255,255,.72)}
+.name .role span{white-space:nowrap;font-weight:400;color:rgba(255,255,255,.72)}
 .txt{grid-area:txt;align-self:start}
 .lead{font-family:var(--serif);font-weight:500;font-size:17px;line-height:1.85;color:rgba(255,255,255,.88);margin:22px 0 0}
 .ct{display:flex;flex-wrap:wrap;gap:6px 32px;margin:24px 0 0;padding:0;list-style:none;font-size:15px}
 .ct li{white-space:nowrap}
+.ct li.addr{white-space:normal;flex-basis:100%;color:rgba(255,255,255,.82)}
 .ct li span{color:rgba(255,255,255,.55);margin-right:10px}
 .ct a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
 .ct a:hover{border-color:#fff}
@@ -59,20 +61,32 @@ a{color:inherit}
 .mapf svg{position:absolute;inset:0;width:100%;height:100%}
 .mapf .flow{animation:flow 2.8s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-22}}
-@media(max-width:1080px){.hg{grid-template-columns:170px minmax(0,1fr);grid-template-areas:"port name" "port txt"}.port{width:170px;--rad:85px}.mapf{display:none}}
-@media(max-width:600px){.hg{grid-template-columns:112px minmax(0,1fr);grid-template-areas:"port name" "txt txt";column-gap:20px;padding:32px 0 28px;align-items:end}.port{width:104px;--rad:52px;margin:8px 0 8px 8px}.name .role{font-size:16px;margin-top:10px}.lead{font-size:16.5px}.bar .logo{height:28px}}
+@media(max-width:1080px){.hg{grid-template-columns:170px minmax(0,1fr) 200px;grid-template-areas:"port name map" "txt txt txt";column-gap:32px;align-items:center}.port{width:170px;--rad:85px}.mapf{height:270px}.txt{align-self:start}}
+@media(max-width:600px){
+ .hg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"port map" "name name" "txt txt";column-gap:16px;padding:28px 0 30px;align-items:center}
+ .port{width:min(100%,136px);--rad:68px;margin:10px 0 14px 10px;justify-self:center}
+ .mapf{height:235px;margin:0 -6px 0 0}
+ .name{margin-top:18px}.name .org{font-size:13.5px;margin-bottom:8px}
+ .name h1{font-size:38px;gap:2px 14px}
+ .name .role{font-size:15.5px;margin-top:10px}
+ .lead{font-size:15.5px;line-height:1.8;margin-top:16px}
+ .ct{display:grid;grid-template-columns:3em minmax(0,1fr);gap:6px 10px;margin-top:18px;font-size:14px}
+ .ct li{display:contents}.ct li span{margin:0}
+ .bar{padding:14px 0}.bar .logo{height:26px}
+}
 </style>
 <header class="hero"><div class="wrap">
   <div class="bar"><img class="logo" src="logo.png" alt="과학기술정책연구원 STEPI" width="204" height="32"></div>
   <div class="hg">
     <figure class="port"><img src="photo.jpg" alt="한웅규 연구위원 초상(고흐 화풍)" width="200" height="250"></figure>
     <div class="name">
+      <p class="org">과학기술정책연구원</p>
       <h1>한웅규<span class="en" lang="en">Anthony Han</span></h1>
-      <p class="role">연구위원 <span>· 경영학 박사</span></p>
+      <p class="role">시스템혁신본부 연구위원 <span>· 경영학 박사</span></p>
     </div>
     <div class="txt">
       <p class="lead">지역혁신, 지역과학기술, 지역R&amp;D, 지역신산업, 지역거버넌스 등에 관한 정책연구를 하며 중앙정부와 지방자치단체의 지역 과학기술정책 자문과 평가 등에 참여하고 있습니다.</p>
-      <ul class="ct"><li><span>전화</span><a class="num" href="tel:+82442872102">044-287-2102</a></li><li><span>이메일</span><a class="num" href="mailto:ukhan@stepi.re.kr">ukhan@stepi.re.kr</a></li></ul>
+      <ul class="ct"><li><span>전화</span><a class="num" href="tel:+82442872102">044-287-2102</a></li><li><span>이메일</span><a class="num" href="mailto:ukhan@stepi.re.kr">ukhan@stepi.re.kr</a></li><li class="addr"><span>주소</span>(30147) 세종특별자치시 시청대로 370 세종국책연구단지 과학·인프라동 5~7층</li></ul>
     </div>
     <figure class="mapf" id="map" aria-label="대한민국 모든 시·도가 서로 이웃 지역과 연결된 지역과학기술 연결망"></figure>
   </div>
@@ -98,7 +112,7 @@ a{color:inherit}
 .side p{margin:10px 0 0;color:var(--mute);font-size:15px;line-height:1.6}
 @media(min-width:901px){.side.stick{position:sticky;top:96px;align-self:start}}
 @media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr);padding:40px 0}}
-@media(max-width:600px){.tabs button{padding:0 12px;font-size:15px;gap:7px}.tabs small{display:none}}
+@media(max-width:600px){.tabs button{padding:0 12px;font-size:15px;gap:7px}.tabs small{display:none}.sec{padding:30px 0;gap:14px}.side h2{font-size:22px}.side p{font-size:14px;margin-top:6px}}
 </style>
 <nav class="tabs" aria-label="홈페이지 탭"><div class="wrap" role="tablist">
   <button role="tab" id="t-about" aria-controls="about" aria-selected="true">소개</button>
@@ -121,6 +135,7 @@ a{color:inherit}
 .cv li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:2px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
 .cv li:first-child{border-top:1px solid var(--ink)}
 .cv .y{font-family:var(--serif);font-weight:500;color:var(--acc);font-size:16px}
+.cv .early{font-family:Pretendard,system-ui,sans-serif;font-size:11.5px;font-weight:500;color:var(--mute);margin-left:6px;letter-spacing:-.01em}
 .cv b{font-weight:600;font-size:17px;line-height:1.55;margin-right:14px}
 .cv span{color:var(--mute);font-size:15px;display:inline-block}
 .sub{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;margin:36px 0 12px}
@@ -130,7 +145,18 @@ a{color:inherit}
 .soc li{padding:16px 0;border-bottom:1px solid var(--line);font-weight:500;line-height:1.45;white-space:nowrap}
 
 
-@media(max-width:480px){.cv li{grid-template-columns:minmax(0,1fr)}.fields b{font-size:16px}}
+@media(max-width:600px){
+ .soc{display:flex;flex-wrap:wrap;gap:8px;border-top:0}
+ .soc li{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-size:14px;line-height:1.3}
+ .cv li{grid-template-columns:5.6em minmax(0,1fr);gap:2px 14px;padding:13px 0}
+ .cv .y{font-size:13.5px;padding-top:2px}
+ .cv .early{display:block;margin:3px 0 0;font-size:11px}
+ .cv b{font-size:15.5px;margin-right:8px}
+ .cv span{font-size:13.5px}
+ .sub{margin:28px 0 10px;font-size:15px}
+ .fields b{font-size:15.5px}
+ .fields li{padding:12px 10px 12px 12px}
+}
 </style>
 <main>
 <section class="panel" id="about" role="tabpanel" aria-labelledby="t-about"><div class="wrap">
@@ -144,7 +170,7 @@ a{color:inherit}
     <ul class="cv">
       <li><div class="y num">2015</div><div><b>(英) Warwick Business School</b><span>경영학 박사(지역과학기술혁신시스템)</span></div></li>
       <li><div class="y num">2010</div><div><b>(英) Warwick University</b><span>국제기술경영학 석사(클러스터)</span></div></li>
-      <li><div class="y num">2006</div><div><b>성균관대학교 일반대학원</b><span>산업공학 석사(기술경영)</span></div></li>
+      <li><div class="y num">2006<small class="early">조기졸업</small></div><div><b>성균관대학교 일반대학원</b><span>산업공학 석사(기술경영)</span></div></li>
       <li><div class="y num">2005</div><div><b>성균관대학교</b><span>시스템경영공학 학사(R&amp;D경영)</span></div></li>
     </ul>
   </div>
@@ -162,7 +188,6 @@ a{color:inherit}
         <li><div class="y num">2026 – 현재</div><div><b>국무조정실 5극3특 국토대전환 전문가 지원단 자문위원</b></div></li>
         <li><div class="y num">2025 – 현재</div><div><b>대통령 직속 지방시대위원회 평가자문단 평가위원</b></div></li>
         <li><div class="y num">2025 – 현재</div><div><b>부산광역시 과학기술진흥위원회 운영위원회 위원</b></div></li>
-        <li><div class="y num">2025 – 현재</div><div><b>BISTEP 과학기술 전문 계간지 '기술혁신과 미래부산' 편집위원회 위원</b></div></li>
         <li><div class="y num">2025</div><div><b>과학기술정보통신부 제7회 과학기술예측조사 미래전망위원회 자문위원</b></div></li>
         <li><div class="y num">2022</div><div><b>제2차 부산과학기술진흥종합계획 수립위원회 과학기술·산업 분과위원회 위원</b></div></li>
         <li><div class="y num">2020 – 2022</div><div><b>경기도 기술개발사업 평가위원</b></div></li>
@@ -293,14 +318,14 @@ a{color:inherit}
 </main>
 
 <style>
-.foot{background:var(--navy);color:rgba(255,255,255,.72);padding:32px max(5vw,20px);font-size:14px}
+.foot{background:var(--navy);color:rgba(255,255,255,.72);padding:26px max(5vw,20px);font-size:14px}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px}
 .foot b{color:#fff;font-family:var(--serif);font-weight:700;font-size:16px;margin-right:10px}
-.foot .copy{max-width:1180px;margin:20px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:rgba(255,255,255,.55);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+.foot .copy{max-width:1180px;margin:0 auto;font-size:13px;color:rgba(255,255,255,.55);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
 .foot .visits{font-size:12px;color:rgba(255,255,255,.38);font-variant-numeric:tabular-nums}
 .foot .visits[hidden]{display:none}
 </style>
-<footer class="foot"><div class="wrap"><span><b>한웅규</b>과학기술정책연구원 시스템혁신본부 연구위원</span><span class="num">044-287-2102 · ukhan@stepi.re.kr</span></div><p class="copy"><span>© 2026 한웅규(Anthony Han). All rights reserved. · since 2026.12.06.</span><span class="visits" id="visits" hidden aria-label="방문자 수">오늘 <span id="v-d">0</span> · 누적 <span id="v-t">0</span></span></p></footer>
+<footer class="foot"><p class="copy"><span>© 2026 한웅규(Anthony Han). All rights reserved. · since 2026.12.06.</span><span class="visits" id="visits" hidden aria-label="방문자 수">오늘 <span id="v-d">0</span> · 누적 <span id="v-t">0</span></span></p></footer>
 
 <script>
 {
@@ -346,7 +371,7 @@ const VIDEOS=[
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ICO='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="1.5"/><path d="M13.5 6.5V4.5a1 1 0 0 0-1-1h-8a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h2"/></svg>',OK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>';
-const LINKS={"축소사회 대응을 위한 지역과학기술혁신 방안": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=1155&cateCont=A0201", "지방소멸 시대 미래이슈와 정책적 시사점": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=1176&cateCont=A0202", "지역 주도 과학기술혁신 기반 국가혁신성장 개념 연구": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=304&cateCont=A0203", "국가난제 해결을 위한 과학기술 관점의 경제·사회 시스템 혁신전략 연구(5차년도): 지역난제 해결을 위한 지역 수월성 프로그램 구상": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=312&cateCont=A0203", "신산업의 지역 뿌리내림 촉진방안 연구": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=1000&cateCont=A0201", "정부 지역혁신계획의 체계성 제고 방안": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=1017&cateCont=A0201", "국가난제 해결을 위한 과학기술 관점의 경제·사회 시스템 혁신전략 연구(2차년도): 제3권 지역 분야 난제": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=960&cateCont=A0201", "국가균형성장을 위한 '운동장 넓게 쓰기'": "https://www.stepi.re.kr/site/stepiko/PeriodicReportView.do?reIdx=71&cateCont=A0505", "Regional R&D efficiency in Korea from static and dynamic perspectives": "https://doi.org/10.1080/00343404.2014.984670", "Philosophical insights in system modelling: an application to the field of innovation system": "https://doi.org/10.1504/IJEBR.2015.069681", "An analysis of regional innovation processes using operational research tools: The case of South Korea": "https://doi.org/10.82444/warw.33686521","국가혁신시스템은 코로나19 시대에 올바른 해법을 제공하는가?":"files/fh44-2020-han-nis-covid19.pdf","국가미래 설계를 위한 지역주도 과학기술혁신의 한계와 선결과제":"files/fh43-2019-han-regional-sti.pdf","지역혁신을 위한 지역R&D 개선방향":"https://www.kedi.re.kr/khome/main/journal/selectJournalForm.do?plNum0=15354"};
+const LINKS={"축소사회 대응을 위한 지역과학기술혁신 방안": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=1155&cateCont=A0201", "지방소멸 시대 미래이슈와 정책적 시사점": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=1176&cateCont=A0202", "지역 주도 과학기술혁신 기반 국가혁신성장 개념 연구": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=304&cateCont=A0203", "국가난제 해결을 위한 과학기술 관점의 경제·사회 시스템 혁신전략 연구(5차년도): 지역난제 해결을 위한 지역 수월성 프로그램 구상": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=312&cateCont=A0203", "신산업의 지역 뿌리내림 촉진방안 연구": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=1000&cateCont=A0201", "정부 지역혁신계획의 체계성 제고 방안": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=1017&cateCont=A0201", "국가난제 해결을 위한 과학기술 관점의 경제·사회 시스템 혁신전략 연구(2차년도): 제3권 지역 분야 난제": "https://www.stepi.re.kr/site/stepiko/report/View.do?cateTypeCd=STEPI_REPORT&reIdx=960&cateCont=A0201", "국가균형성장을 위한 '운동장 넓게 쓰기'": "https://www.stepi.re.kr/site/stepiko/PeriodicReportView.do?reIdx=71&cateCont=A0505", "Regional R&D efficiency in Korea from static and dynamic perspectives": "https://doi.org/10.1080/00343404.2014.984670", "Philosophical insights in system modelling: an application to the field of innovation system": "https://doi.org/10.1504/IJEBR.2015.069681", "An analysis of regional innovation processes using operational research tools: The case of South Korea": "https://doi.org/10.82444/warw.33686521","국가혁신시스템은 코로나19 시대에 올바른 해법을 제공하는가?":"files/fh44-2020-han-nis-covid19.pdf","국가미래 설계를 위한 지역주도 과학기술혁신의 한계와 선결과제":"files/fh43-2019-han-regional-sti.pdf","지역혁신을 위한 지역R&D 개선방향":"https://www.kedi.re.kr/khome/main/journal/selectJournalForm.do?plNum0=15354","지방과학기술주권시대, 우리는 준비되어 있나?":"https://star.pusan.ac.kr/star/13258/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc3RhciUyRjE3MDklMkYxMDEwMDA2JTJGYXJ0Y2xWaWV3LmRvJTNGcGFnZSUzRDElMjZmaW5kVHlwZSUzRHNqJTI2ZmluZFdvcmQlM0QlRUMlQjQlOUQlRUMlODQlOUMlMjZmaW5kQ2xTZXElM0QlMjZmaW5kT3Bud3JkJTNEJTI2cmdzQmduZGVTdHIlM0QlMjZyZ3NFbmRkZVN0ciUzRCUyNnBhc3N3b3JkJTNEJTI2"};
 const LNK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 4H4.5A1.5 1.5 0 0 0 3 5.5v10A1.5 1.5 0 0 0 4.5 17h10a1.5 1.5 0 0 0 1.5-1.5V12M11 3h6v6M17 3l-8 8"/></svg>';
 const row=(y,title,meta,cite,metaHtml)=>`<li><div class="y num">${y}</div><div><b>${LINKS[title]?`<a class="orig" href="${esc(LINKS[title])}" target="_blank" rel="noopener">${esc(title)}${LNK}</a>`:esc(title)}</b><span>${metaHtml||esc(meta)}</span></div><button class="cp" type="button" title="인용 복사" aria-label="인용 복사" data-cite="${esc(cite)}">${ICO}</button></li>`;
 const grp=(name,items)=>`<div class="grp"><h3 class="gh">${name}<small>${items.length}건</small></h3><ul class="refs">${items.join('')}</ul></div>`;
@@ -443,7 +468,7 @@ function draw(){
  const S=Math.sqrt(3),cols=3,rows=5.2;
  const r=Math.min((W-8)/(cols*1.5+2),(H-8)/((rows+1)*S));
  const ox=(W-cols*1.5*r)/2,oy=(H-rows*S*r)/2;
- const fs=r<34?11.5:r<44?12:13;
+ const fs=r<22?9.5:r<28?10.5:r<34?11.5:r<44?12:13;
  const P=R.map(([n,c,y])=>({n,x:ox+c*1.5*r,y:oy+y*S*r}));
  P.forEach(o=>{o.dy=o.y-fs*.85});
  const L=[];
