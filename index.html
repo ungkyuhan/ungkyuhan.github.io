@@ -15,9 +15,9 @@
    COLOUR 짙은 녹회색 표지, 흰 지면, 탭마다 토지이용계획도 색(녹지·주거·농지·공업)
    TYPE Noto Serif KR(제목·숫자) + Pretendard(본문), 크기 4단계
    LAYOUT 표지(초상·이름·지도·지표) → 탭 → 좌측 소제목 열 + 우측 본문 열 */
-:root{color-scheme:light dark;--paper:light-dark(#ffffff,#111513);--ink:light-dark(#1b1f1c,#e9ece8);--mute:light-dark(#5c625d,#9ba39c);--line:light-dark(#e3e5e0,#262d29);--navy:light-dark(#1f2e29,#131d19);--serif:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;--c-about:light-dark(#2f6b4f,#86c9a5);--c-reports:light-dark(#ad4f2b,#f0976f);--c-publications:light-dark(#8f6c12,#e3c26a);--c-videos:light-dark(#5a4889,#b6a5e8);--acc:var(--c-about);--soft:color-mix(in srgb,var(--acc) 8%,var(--paper))}
+:root{color-scheme:light dark;--paper:light-dark(#ffffff,#111513);--ink:light-dark(#1b1f1c,#e9ece8);--mute:light-dark(#5c625d,#9ba39c);--line:light-dark(#e3e5e0,#262d29);--navy:light-dark(#1f2e29,#131d19);--serif:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;--c-about:light-dark(#2f6b4f,#86c9a5);--c-reports:light-dark(#ad4f2b,#f0976f);--c-publications:light-dark(#8f6c12,#e3c26a);--c-press:light-dark(#2a6a86,#86c3dc);--c-videos:light-dark(#5a4889,#b6a5e8);--acc:var(--c-about);--soft:color-mix(in srgb,var(--acc) 8%,var(--paper))}
 :root[data-theme=light]{color-scheme:light}
-body[data-tab=reports]{--acc:var(--c-reports)}body[data-tab=publications]{--acc:var(--c-publications)}body[data-tab=videos]{--acc:var(--c-videos)}
+body[data-tab=reports]{--acc:var(--c-reports)}body[data-tab=publications]{--acc:var(--c-publications)}body[data-tab=press]{--acc:var(--c-press)}body[data-tab=videos]{--acc:var(--c-videos)}
 body{--soft:color-mix(in srgb,var(--acc) 8%,var(--paper))}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -81,7 +81,7 @@ a{color:inherit}
 <style>
 .tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 max(5vw,20px)}
 .tabs .wrap{display:flex;align-items:flex-end;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:12px}
-#t-about{--c:var(--c-about)}#t-reports{--c:var(--c-reports)}#t-publications{--c:var(--c-publications)}#t-videos{--c:var(--c-videos)}
+#t-about{--c:var(--c-about)}#t-reports{--c:var(--c-reports)}#t-publications{--c:var(--c-publications)}#t-press{--c:var(--c-press)}#t-videos{--c:var(--c-videos)}
 .tabs button{flex:none;display:flex;align-items:center;gap:9px;background:none;border:0;color:var(--mute);font-family:inherit;font-size:16px;font-weight:600;padding:0 18px;min-height:50px;cursor:pointer;border-radius:6px 6px 0 0;margin-bottom:-1px;transition:background .2s,color .2s}
 .tabs button::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--c);flex:none}
 .tabs button:hover{color:var(--ink);background:color-mix(in srgb,var(--c) 9%,transparent)}
@@ -104,6 +104,7 @@ a{color:inherit}
   <button role="tab" id="t-about" aria-controls="about" aria-selected="true">소개</button>
   <button role="tab" id="t-reports" aria-controls="reports" aria-selected="false">연구보고서<small id="c-rep"></small></button>
   <button role="tab" id="t-publications" aria-controls="publications" aria-selected="false">기타 출판물<small id="c-pub"></small></button>
+  <button role="tab" id="t-press" aria-controls="press" aria-selected="false">언론보도<small id="c-press"></small></button>
   <button role="tab" id="t-videos" aria-controls="videos" aria-selected="false">관련 영상<small id="c-vid"></small></button>
 </div></nav>
 
@@ -256,6 +257,29 @@ a{color:inherit}
 .cap span{color:var(--mute);font-size:14.5px}
 @media(max-width:600px){.vgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.plist{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.plist li{border-bottom:1px solid var(--line)}
+.plist a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:17px 12px;margin:0 -12px;border-radius:4px;text-decoration:none}
+.plist a:hover{background:var(--soft)}
+.plist a:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.plist .src{font-weight:600;color:var(--acc);margin-right:4px;white-space:nowrap}
+.plist .src i{font-style:normal;font-family:var(--serif);font-weight:500;font-variant-numeric:tabular-nums}
+.plist .tt{font-weight:600;font-size:16.5px;line-height:1.6}
+.plist svg{width:15px;height:15px;color:var(--mute)}
+.plist a:hover svg{color:var(--acc)}
+</style>
+<section class="panel" id="press" role="tabpanel" aria-labelledby="t-press" hidden><div class="wrap">
+  <div class="sec">
+    <div class="side stick">
+      <h2>언론보도</h2>
+      <p>발제·토론·인터뷰 관련 보도</p>
+      <div class="ctl"><input class="find" id="q-press" type="search" placeholder="매체·제목 검색" aria-label="언론보도 검색"></div>
+    </div>
+    <div><ul class="plist" id="press-out"></ul></div>
+  </div>
+</div></section>
+
 <section class="panel" id="videos" role="tabpanel" aria-labelledby="t-videos" hidden><div class="wrap">
   <div class="sec">
     <div class="side"><h2>관련 영상</h2></div>
@@ -349,10 +373,44 @@ const hexSvg='<svg viewBox="0 0 100 87" aria-hidden="true"><polygon points="25,1
 const renderVid=()=>{
  document.getElementById('vid-out').innerHTML=`<div class="vgrid">${VIDEOS.map((v,i)=>`<a class="vc" href="${esc(v.url)}" target="_blank" rel="noopener"><div class="th"><div class="ph">${hexSvg}<span class="num">${String(i+1).padStart(2,'0')}</span></div>${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy" onerror="this.remove()">`:''}<i class="pl" aria-hidden="true"></i></div><div class="cap"><b>${esc(v.title)}</b><span>${esc(v.meta||'')}</span></div></a>`).join('')}</div>`;
 };
+const PRESS=[
+ ['여성신문','2026.12.02','내년부터 지역이 R&D 주도...여성인재 키워야 지역이 산다','https://cp.news.search.daum.net/p/185105479'],
+ ['전남매일','2026.11.23','지금이 상무지구 도심융합특구 살릴 적기다','https://cp.news.search.daum.net/p/184631252'],
+ ['전남매일','2026.11.18','"광주 상무지구 도심융합특구, 정주·기반시설 서둘러라"','https://cp.news.search.daum.net/p/184489983'],
+ ['kbc광주방송','2026.11.17','광주 도심융합특구, 반도체혁신클러스터 구축해야','https://v.daum.net/v/20261117211515165'],
+ ['헬로디디','2026.11.08','"과학기술 혁신 핵심, 신뢰·자율·책임···추격형 R&D형 사전기획·효율로는 한계"','https://cp.news.search.daum.net/p/184010758'],
+ ['쿠키뉴스','2026.10.07','"지역이 주도하는 R&D 체계 전환"…테크노파크 역할 강화 모색','https://v.daum.net/v/20261007152258585'],
+ ['한국대학신문','2026.03.06','강원대 춘천캠퍼스, \'특구 이어달리기\' 개최… 광역연구개발특구 도약 선언','https://cp.news.search.daum.net/p/175120936'],
+ ['강원일보','2025.12.04','\'2025년 전국연구개발지원단 협의회 지역혁신 워크숍\' 4일 개막','https://v.daum.net/v/20251204000640395'],
+ ['충청일보','2024.11.25','충남대, 지역혁신 선도 위한 DSC 지방시대 포럼 개최','https://cp.news.search.daum.net/p/155635768'],
+ ['전자신문','2024.10.24','"교육·연구·사업화 결집한 지역 생태계로 축소사회 극복해야" STEPI, 과기정책포럼 개최','https://v.daum.net/v/20241024202943207'],
+ ['노컷뉴스','2024.09.06','與박충권, \'지역과학기술 혁신법\' 토론회…"균형발전 동력"','https://v.daum.net/v/20240906113916187'],
+ ['M이코노미뉴스','2024.08.30','\'지역 특화 과학기술 개발\'로 지역과학기술 주권·자생력 키운다!','https://cp.news.search.daum.net/p/152066120'],
+ ['연합뉴스','2024.07.03','"사회 난제 해결하자"…정부·학회 \'사회정책 공개토론회\' 개최','https://v.daum.net/v/20240703060034551'],
+ ['전자신문','2024.06.13','"지역 도전과제 해결 플랫폼으로 지·산·학 혁신체제 구축해야" STEPI, 제1회 지산학연 혁신 포럼 개최','https://v.daum.net/v/20240613200304387'],
+ ['베리타스알파','2024.03.29','국립한밭대 인문사회융합인재양성사업(HUSS) 특강 성료','https://cp.news.search.daum.net/p/145515503'],
+ ['조선비즈','2023.11.13','[R&D 예산 돋보기]⑫ 또 한번 밀린 지방과학 역량 육성…지역 R&D예산도 대폭 삭감','https://v.daum.net/v/20231113145540109'],
+ ['조선비즈','2023.06.08','지역이 과학 혁신 주도한다더니...경기·광주 이어 충남도 과학 전담기관 폐지','https://v.daum.net/v/20230608155402659'],
+ ['조선비즈','2023.05.02','[지방 과학은 없다]⑥ 폐광 지역 혁신 클러스터 구축한 네덜란드 vs. 카지노 만든 한국','https://v.daum.net/v/20230502150129597'],
+ ['베리타스알파','2022.11.08','경상국립대 기술경영학과 특별세션/재학생 네트워킹 행사 개최','https://cp.news.search.daum.net/p/125413687'],
+ ['더코리아','2022.05.25','새 정부 산업정책, 전북 혁신성장의 기회로','https://cp.news.search.daum.net/p/119574535'],
+ ['머니투데이','2021.12.10','부경대, 제6회 동남권 과학기술정책포럼 실시','https://v.daum.net/v/20211210112031276'],
+ ['프레시안','2021.04.13','제주도의회, 제주특별법 전부개정 정책 토론 추진','https://v.daum.net/v/20210413153156806'],
+ ['헬로디디','2020.12.10','"생활쓰레기, 인구감소 등 국가난제 해결 \'국민 공감\' 얻어야"','https://cp.news.search.daum.net/p/100558700'],
+ ['아이뉴스24','2020.12.08','[과학게시판]제2회 글로벌혁신성장포럼 등','https://v.daum.net/v/20201208170654044']];
+const EXTI='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 4H4.5A1.5 1.5 0 0 0 3 5.5v10A1.5 1.5 0 0 0 4.5 17h10a1.5 1.5 0 0 0 1.5-1.5V12M11 3h6v6M17 3l-8 8"/></svg>';
+const renderPress=()=>{
+ const q=document.getElementById('q-press').value.trim().toLowerCase();
+ const h=PRESS.filter(r=>!q||r.join(' ').toLowerCase().includes(q)).map(([m,d,t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><span><span class="src">${esc(m)}(<i>${esc(d)}</i>),</span> <span class="tt">${esc(t)}</span></span>${EXTI}</a></li>`).join('');
+ document.getElementById('press-out').innerHTML=h||'<li class="none">검색 결과가 없습니다.</li>';
+};
 const nRep=INT.length+EXT.length,nPub=MS.length+AR.length+TH.length;
 document.getElementById('c-rep').textContent=nRep;
 document.getElementById('c-pub').textContent=nPub;
 document.getElementById('c-vid').textContent=VIDEOS.length;
+document.getElementById('c-press').textContent=PRESS.length;
+document.getElementById('q-press').addEventListener('input',renderPress);
+renderPress();
 document.getElementById('q-rep').addEventListener('input',renderRep);
 document.getElementById('q-pub').addEventListener('input',renderPub);
 document.querySelectorAll('#seg-pub button').forEach(b=>b.addEventListener('click',()=>{
@@ -420,7 +478,7 @@ function draw(){
 }
 const ro=new ResizeObserver(draw);ro.observe(map);
 
-const TABS=['about','reports','publications','videos'];
+const TABS=['about','reports','publications','press','videos'];
 const tabsBar=document.querySelector('.tabs');
 const show=(id,scroll)=>{
  if(!TABS.includes(id))id='about';
