@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한웅규 연구위원</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* VOICE 국책연구기관 전문가 프로필: 신뢰·절제·밀도
+   IDEA 싱크탱크 연구진 페이지와 정책 백서 표지, 점묘 초상과 명조 제목
+   PICTURE 남색 표지 위 점묘 초상화, 시·도 육각 타일맵, 핵심 지표 띠
+   COLOUR 짙은 녹회색 표지, 흰 지면, 탭마다 토지이용계획도 색(녹지·주거·농지·공업)
+   TYPE Noto Serif KR(제목·숫자) + Pretendard(본문), 크기 4단계
+   LAYOUT 표지(초상·이름·지도·지표) → 탭 → 좌측 소제목 열 + 우측 본문 열 */
+:root{color-scheme:light dark;--paper:light-dark(#ffffff,#111513);--ink:light-dark(#1b1f1c,#e9ece8);--mute:light-dark(#5c625d,#9ba39c);--line:light-dark(#e3e5e0,#262d29);--navy:light-dark(#1f2e29,#131d19);--serif:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;--c-about:light-dark(#2f6b4f,#86c9a5);--c-reports:light-dark(#ad4f2b,#f0976f);--c-publications:light-dark(#8f6c12,#e3c26a);--c-videos:light-dark(#5a4889,#b6a5e8);--acc:var(--c-about);--soft:color-mix(in srgb,var(--acc) 8%,var(--paper))}
+:root[data-theme=light]{color-scheme:light}
+body[data-tab=reports]{--acc:var(--c-reports)}body[data-tab=publications]{--acc:var(--c-publications)}body[data-tab=videos]{--acc:var(--c-videos)}
+body{--soft:color-mix(in srgb,var(--acc) 8%,var(--paper))}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hex{display:inline-block;width:14px;height:12px;background:var(--acc);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding:0 max(5vw,20px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 85% 30%,rgba(120,170,130,.22),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14px;color:rgba(255,255,255,.7)}
+.bar .logo{display:block;height:32px;width:auto}
+.hg{display:grid;grid-template-columns:200px minmax(0,560px) 210px;justify-content:space-between;grid-template-areas:"port name map" "port txt map";grid-template-rows:auto auto;column-gap:48px;padding:48px 0 48px;align-items:center}
+.port{grid-area:port;margin:12px 0 12px 12px;width:200px;position:relative;z-index:0;--rad:100px}
+.port img{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:var(--rad) var(--rad) 6px 6px;box-shadow:0 24px 44px -24px rgba(0,0,0,.6)}
+.port::before{content:"";position:absolute;inset:-12px 12px 12px -12px;border:1px solid rgba(169,208,181,.55);border-radius:calc(var(--rad) + 12px) calc(var(--rad) + 12px) 8px 8px;z-index:-1}
+.port::after{content:"";position:absolute;inset:14px -14px -14px 14px;background:rgba(169,208,181,.09);border-radius:calc(var(--rad) + 14px) calc(var(--rad) + 14px) 8px 8px;z-index:-1}
+.name{grid-area:name;align-self:end}
+.name h1{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;font-family:var(--serif);font-weight:700;font-size:clamp(40px,5vw,60px);letter-spacing:-.01em;line-height:1.1}
+.name .en{font-family:"Times New Roman",Times,"Liberation Serif",serif;font-style:italic;font-weight:400;font-size:.5em;letter-spacing:0;color:rgba(255,255,255,.78)}
+.name .role{font-size:18px;font-weight:600;margin:16px 0 0}
+.name .role span{font-weight:400;color:rgba(255,255,255,.72)}
+.txt{grid-area:txt;align-self:start}
+.lead{font-family:var(--serif);font-weight:500;font-size:17px;line-height:1.85;color:rgba(255,255,255,.88);margin:22px 0 0}
+.ct{display:flex;flex-wrap:wrap;gap:6px 32px;margin:24px 0 0;padding:0;list-style:none;font-size:15px}
+.ct li{white-space:nowrap}
+.ct li span{color:rgba(255,255,255,.55);margin-right:10px}
+.ct a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+.ct a:hover{border-color:#fff}
+.mapf{grid-area:map;position:relative;height:330px;margin:0;align-self:center}
+.mapf svg{position:absolute;inset:0;width:100%;height:100%}
+.mapf .flow{animation:flow 2.8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+@media(max-width:1080px){.hg{grid-template-columns:170px minmax(0,1fr);grid-template-areas:"port name" "port txt"}.port{width:170px;--rad:85px}.mapf{display:none}}
+@media(max-width:600px){.hg{grid-template-columns:112px minmax(0,1fr);grid-template-areas:"port name" "txt txt";column-gap:20px;padding:32px 0 28px;align-items:end}.port{width:104px;--rad:52px;margin:8px 0 8px 8px}.name .role{font-size:16px;margin-top:10px}.lead{font-size:16.5px}.bar .logo{height:28px}}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="bar"><img class="logo" src="logo.png" alt="과학기술정책연구원 STEPI" width="204" height="32"></div>
+  <div class="hg">
+    <figure class="port"><img src="photo.jpg" alt="한웅규 연구위원 초상(고흐 화풍)" width="200" height="250"></figure>
+    <div class="name">
+      <h1>한웅규<span class="en" lang="en">Anthony Han</span></h1>
+      <p class="role">연구위원 <span>· 경영학 박사</span></p>
+    </div>
+    <div class="txt">
+      <p class="lead">지역혁신, 지역과학기술, 지역R&amp;D, 지역신산업, 지역거버넌스 등에 관한 정책연구를 하며 중앙정부와 지방자치단체의 지역 과학기술정책 자문과 평가 등에 참여하고 있습니다.</p>
+      <ul class="ct"><li><span>전화</span><a class="num" href="tel:+82442872102">044-287-2102</a></li><li><span>이메일</span><a class="num" href="mailto:ukhan@stepi.re.kr">ukhan@stepi.re.kr</a></li></ul>
+    </div>
+    <figure class="mapf" id="map" aria-label="대한민국 모든 시·도가 서로 이웃 지역과 연결된 지역과학기술 연결망"></figure>
+  </div>
+</div></header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 max(5vw,20px)}
+.tabs .wrap{display:flex;align-items:flex-end;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:12px}
+#t-about{--c:var(--c-about)}#t-reports{--c:var(--c-reports)}#t-publications{--c:var(--c-publications)}#t-videos{--c:var(--c-videos)}
+.tabs button{flex:none;display:flex;align-items:center;gap:9px;background:none;border:0;color:var(--mute);font-family:inherit;font-size:16px;font-weight:600;padding:0 18px;min-height:50px;cursor:pointer;border-radius:6px 6px 0 0;margin-bottom:-1px;transition:background .2s,color .2s}
+.tabs button::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--c);flex:none}
+.tabs button:hover{color:var(--ink);background:color-mix(in srgb,var(--c) 9%,transparent)}
+.tabs button[aria-selected=true]{background:var(--c);color:#fff}
+.tabs button[aria-selected=true]::before{background:#fff}
+.tabs button[aria-selected=true] small{color:rgba(255,255,255,.82)}
+.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tabs small{font-size:13px;font-weight:500;color:var(--mute);margin-left:6px}
+.panel{padding:0 max(5vw,20px) 40px;border-top:3px solid var(--acc);margin-top:-1px}
+.panel[hidden]{display:none}
+.sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 56px;padding:48px 0;border-top:1px solid var(--line)}
+.panel>.wrap>.sec:first-child{border-top:0}
+.side h2{font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:-.01em;display:flex;align-items:center;gap:12px}
+.side p{margin:10px 0 0;color:var(--mute);font-size:15px;line-height:1.6}
+@media(min-width:901px){.side.stick{position:sticky;top:96px;align-self:start}}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr);padding:40px 0}}
+@media(max-width:600px){.tabs button{padding:0 12px;font-size:15px;gap:7px}.tabs small{display:none}}
+</style>
+<nav class="tabs" aria-label="홈페이지 탭"><div class="wrap" role="tablist">
+  <button role="tab" id="t-about" aria-controls="about" aria-selected="true">소개</button>
+  <button role="tab" id="t-reports" aria-controls="reports" aria-selected="false">연구보고서<small id="c-rep"></small></button>
+  <button role="tab" id="t-publications" aria-controls="publications" aria-selected="false">기타 출판물<small id="c-pub"></small></button>
+  <button role="tab" id="t-videos" aria-controls="videos" aria-selected="false">관련 영상<small id="c-vid"></small></button>
+</div></nav>
+
+<style>
+.fwrap{container-type:inline-size}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.fields li:last-child{grid-column:1/-1}
+@container (min-width:430px){.fields{grid-template-columns:repeat(6,minmax(0,1fr))}.fields li{grid-column:span 2}.fields li:nth-child(n+4){grid-column:span 3}}
+@container (min-width:700px){.fields{grid-template-columns:repeat(5,minmax(0,1fr))}.fields li,.fields li:nth-child(n+4){grid-column:auto}.fwrap .fields b{font-size:16px}}
+.fields li{background:var(--soft);border-left:3px solid var(--acc);padding:15px 12px 15px 14px}
+.fields .hex{display:none}
+.fields b{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.3;white-space:nowrap}
+.cv{list-style:none;margin:0;padding:0}
+.cv li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:2px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cv li:first-child{border-top:1px solid var(--ink)}
+.cv .y{font-family:var(--serif);font-weight:500;color:var(--acc);font-size:16px}
+.cv b{font-weight:600;font-size:17px;line-height:1.55;margin-right:14px}
+.cv span{color:var(--mute);font-size:15px;display:inline-block}
+.sub{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;margin:36px 0 12px}
+.sub:first-child{margin-top:0}
+.sub .hex{width:11px;height:10px}
+.soc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));column-gap:32px;border-top:1px solid var(--ink)}
+.soc li{padding:16px 0;border-bottom:1px solid var(--line);font-weight:500;line-height:1.45;white-space:nowrap}
+
+
+@media(max-width:480px){.cv li{grid-template-columns:minmax(0,1fr)}.fields b{font-size:16px}}
+</style>
+<main>
+<section class="panel" id="about" role="tabpanel" aria-labelledby="t-about"><div class="wrap">
+  <div class="sec">
+    <div class="side"><h2>연구분야</h2></div>
+    <div class="fwrap"><ul class="fields"><li><b>지역혁신시스템</b></li><li><b>지역과학기술</b></li><li><b>지역R&amp;D</b></li><li><b>지역신산업</b></li><li><b>지역거버넌스</b></li></ul></div>
+  </div>
+
+  <div class="sec">
+    <div class="side"><h2>학력</h2></div>
+    <ul class="cv">
+      <li><div class="y num">2015</div><div><b>(英) Warwick Business School</b><span>경영학 박사(지역과학기술혁신)</span></div></li>
+      <li><div class="y num">2010</div><div><b>(英) Warwick University</b><span>국제기술경영학 석사(클러스터)</span></div></li>
+      <li><div class="y num">2006</div><div><b>성균관대학교 일반대학원</b><span>산업공학 석사(기술경영)</span></div></li>
+      <li><div class="y num">2005</div><div><b>성균관대학교</b><span>시스템경영공학 학사(R&amp;D경영)</span></div></li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <div class="side"><h2>경력</h2></div>
+    <div>
+      <h3 class="sub"><i class="hex"></i>연구기관</h3>
+      <ul class="cv">
+        <li><div class="y num">2019 – 현재</div><div><b>과학기술정책연구원 연구위원</b><span>시스템혁신본부</span></div></li>
+        <li><div class="y num">2015 – 2019</div><div><b>부산과학기술기획평가원 미래전략팀장</b><span>現 부산과학기술고등교육진흥원</span></div></li>
+      </ul>
+      <h3 class="sub"><i class="hex"></i>정부 및 지자체 자문·평가</h3>
+      <ul class="cv">
+        <li><div class="y num">2026 – 현재</div><div><b>국무조정실 5극3특 국토대전환 전문가 지원단 자문위원</b></div></li>
+        <li><div class="y num">2026 – 현재</div><div><b>부산과학기술진흥위원회 운영위원회 위원</b></div></li>
+        <li><div class="y num">2025 – 현재</div><div><b>대통령 직속 지방시대위원회 평가자문단 평가위원</b></div></li>
+        <li><div class="y num">2025</div><div><b>과학기술정보통신부 제7회 과학기술예측조사 미래전망위원회 자문위원</b></div></li>
+      </ul>
+      <h3 class="sub"><i class="hex"></i>강의</h3>
+      <ul class="cv">
+        <li><div class="y num">2021</div><div><b>충남대학교 국가정책대학원 출강</b></div></li>
+        <li><div class="y num">2017 – 2018</div><div><b>부경대학교 과학기술정책대학원 출강</b></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="side"><h2>가입학회</h2></div>
+    <ul class="soc"><li>대한지리학회</li><li>한국시스템다이내믹스학회</li><li>기술경영경제학회</li><li>한국기술혁신학회</li><li>혁신클러스터학회</li><li>한국경제지리학회</li><li>산업클러스터학회</li><li>한국생산관리학회</li></ul>
+  </div>
+</div></section>
+
+<style>
+.ctl{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.seg{display:flex;gap:2px;border:1px solid var(--line);border-radius:6px;padding:3px;background:var(--soft)}
+.seg button{flex:1;border:0;background:none;color:var(--mute);font-family:inherit;font-size:15px;font-weight:600;min-height:40px;padding:0 10px;border-radius:4px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#seg-pub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){#seg-pub{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.find{font-family:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;min-height:46px;padding:0 14px;width:100%}
+.find::placeholder{color:var(--mute)}
+.seg button:focus-visible,.find:focus-visible,.cp:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.grp+.grp{margin-top:52px}
+.gh{display:flex;align-items:baseline;gap:12px;font-family:var(--serif);font-weight:700;font-size:22px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.gh small{font:600 15px "Pretendard Variable",Pretendard,sans-serif;color:var(--acc)}
+.refs{list-style:none;margin:0;padding:0}
+.refs li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:4px 18px;padding:20px 12px;margin:0 -12px;border-bottom:1px solid var(--line);align-items:baseline;border-radius:4px}
+.refs li:hover{background:var(--soft)}
+.refs .y{font-family:var(--serif);font-weight:500;color:var(--acc);font-size:17px}
+.refs b{display:block;font-weight:600;font-size:17px;line-height:1.6}
+.refs span{display:block;color:var(--mute);font-size:14.5px;margin-top:4px}
+.refs em{font-style:italic}
+.refs .nw{font-style:normal;white-space:nowrap}
+.cp{display:inline-grid;place-items:center;width:36px;height:36px;border:1px solid transparent;background:none;color:var(--mute);border-radius:4px;cursor:pointer;padding:0}
+.cp svg{width:17px;height:17px}
+.refs li:hover .cp{border-color:var(--line)}
+.cp:hover{color:var(--acc);border-color:var(--acc)!important}
+.cp.ok{color:var(--acc)}
+.none{color:var(--mute);padding:24px 0}
+@media(max-width:900px){.ctl{flex-direction:row;flex-wrap:wrap}.seg{flex:1 1 280px}.find{flex:1 1 220px;width:auto}}
+@media(max-width:600px){.refs li{grid-template-columns:3.4em minmax(0,1fr) auto;gap:4px 12px}}
+</style>
+<section class="panel" id="reports" role="tabpanel" aria-labelledby="t-reports" hidden><div class="wrap">
+  <div class="sec">
+    <div class="side stick">
+      <h2>연구보고서</h2>
+      <p>내부과제 · 수탁과제</p>
+      <div class="ctl">
+        <div class="seg" id="seg-rep" role="group" aria-label="과제 구분"><button data-f="all" aria-pressed="true">전체</button><button data-f="int" aria-pressed="false">내부과제</button><button data-f="ext" aria-pressed="false">수탁과제</button></div>
+        <input class="find" id="q-rep" type="search" placeholder="제목·기관 검색" aria-label="연구보고서 검색">
+      </div>
+    </div>
+    <div id="rep-out"></div>
+  </div>
+</div></section>
+
+<section class="panel" id="publications" role="tabpanel" aria-labelledby="t-publications" hidden><div class="wrap">
+  <div class="sec">
+    <div class="side stick">
+      <h2>기타 출판물</h2>
+      <p>원고 · 학술논문 · 학위논문</p>
+      <div class="ctl">
+        <div class="seg" id="seg-pub" role="group" aria-label="출판물 구분"><button data-f="all" aria-pressed="true">전체</button><button data-f="원고" aria-pressed="false">원고</button><button data-f="학술논문" aria-pressed="false">학술논문</button><button data-f="학위논문" aria-pressed="false">학위논문</button></div>
+        <input class="find" id="q-pub" type="search" placeholder="제목·학술지 검색" aria-label="기타 출판물 검색">
+      </div>
+    </div>
+    <div id="pub-out"></div>
+  </div>
+</div></section>
+
+<style>
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}
+.vc{display:block;text-decoration:none}
+.vc:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.th{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--navy)}
+.th::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 240px at 80% 20%,color-mix(in srgb,var(--acc) 45%,transparent),transparent 70%)}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.vc:hover .th img{transform:scale(1.03)}
+.ph{position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px 18px;color:rgba(255,255,255,.8);font-family:var(--serif);font-size:30px;font-weight:700}
+.ph svg{position:absolute;right:-8%;top:-22%;height:125%;width:auto;color:rgba(255,255,255,.14)}
+.pl{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);transition:background .2s}
+.pl::after{content:"";position:absolute;left:22px;top:18px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+.vc:hover .pl{background:var(--acc);border-color:var(--acc)}
+.cap{margin-top:14px;border-top:2px solid var(--ink);padding-top:12px}
+.cap b{display:block;font-weight:600;font-size:17px}
+.cap span{color:var(--mute);font-size:14.5px}
+@media(max-width:600px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="panel" id="videos" role="tabpanel" aria-labelledby="t-videos" hidden><div class="wrap">
+  <div class="sec">
+    <div class="side"><h2>관련 영상</h2></div>
+    <div id="vid-out"></div>
+  </div>
+</div></section>
+</main>
+
+<style>
+.foot{background:var(--navy);color:rgba(255,255,255,.72);padding:32px max(5vw,20px);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px}
+.foot b{color:#fff;font-family:var(--serif);font-weight:700;font-size:16px;margin-right:10px}
+.foot .copy{max-width:1180px;margin:20px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:rgba(255,255,255,.55)}
+</style>
+<footer class="foot"><div class="wrap"><span><b>한웅규</b>과학기술정책연구원 시스템혁신본부 연구위원</span><span class="num">044-287-2102 · ukhan@stepi.re.kr</span></div><p class="copy">© 2026 한웅규(Anthony Han). All rights reserved.</p></footer>
+
+<script>
+{
+const INT=[
+ [2026,'한웅규 외','5극3특 혁신생태계 활성화를 위한 지역과학기술 지원 거버넌스 설계 연구: 비수도권 지역을 중심으로','과학기술정책연구원'],
+ [2025,'한웅규 외','축소사회 대응을 위한 지역과학기술혁신 방안','과학기술정책연구원'],
+ [2024,'한웅규‧양현채','지방소멸 시대 미래이슈와 정책적 시사점','과학기술정책연구원'],
+ [2023,'한웅규 외','지역 주도 과학기술혁신 기반 국가혁신성장 개념 연구','과학기술정책연구원'],
+ [2023,'한웅규・김태양','국가난제 해결을 위한 과학기술 관점의 경제·사회 시스템 혁신전략 연구(5차년도): 지역난제 해결을 위한 지역 수월성 프로그램 구상','과학기술정책연구원'],
+ [2021,'한웅규 외','신산업의 지역 뿌리내림 촉진방안 연구','과학기술정책연구원'],
+ [2021,'한웅규・이아람','정부 지역혁신계획의 체계성 제고 방안','과학기술정책연구원'],
+ [2020,'한웅규・김태양','국가난제 해결을 위한 과학기술 관점의 경제·사회 시스템 혁신전략 연구(2차년도): 제3권 지역 분야 난제','과학기술정책연구원'],
+ [2018,'한웅규 외','지역 기술융합 잠재력에 기반한 부산 제조업의 미래방향 선정 연구','부산과학기술기획평가원'],
+ [2018,'한웅규 외','4차 산업혁명 전개에 따른 부산의 미래산업 전망','부산과학기술기획평가원'],
+ [2017,'한웅규 외','부산 90개 미래전략기술과 9대 신사업 : Future 909','부산과학기술기획평가원']];
+const EXT=[
+ [2026,'한웅규 외','강소특구 성과평가지표 개발 및 성과관리체계 고도화','','연구개발특구진흥재단'],
+ [2025,'한웅규 외','중앙-지방간 연계·협력을 통한 지방R&D사업의 전주기적 성과 제고 방안','','지방시대위원회'],
+ [2023,'한웅규 외','新성장 4.0 전략 기반 이머징산업기술 육성을 위한 정책과제 발굴 연구','','기획재정부'],
+ [2023,'한웅규 외','과학기술 기반 지역 주도 혁신성장 생태계 조성방안 연구','','국가과학기술자문회의'],
+ [2022,'한웅규 외','우리 신성장산업의 현황 및 향후 발전방안','과학기술정책연구원','기획재정부'],
+ [2022,'한웅규 외','국가탄소산업의 지속가능 경쟁력 제고를 위한 한국탄소산업진흥원 발전방안 연구','과학기술정책연구원','한국탄소산업진흥원']];
+const MS=[
+ [2026,'한웅규',"국가균형성장을 위한 '운동장 넓게 쓰기'",'지역첨단과학기술, Future Horizon+, 63, 과학기술정책연구원, pp.20-29'],
+ [2026,'한웅규','사람 중심의 5극3특 균형성장을 위한 산학연 지역거점 육성 방안','산업입지, 83, 한국산업단지공단, pp.30-39'],
+ [2023,'한웅규','지방과학기술주권시대, 우리는 준비되어 있나?','2023 과학기술의 혁신과 정책 총서, 제2호, PNU STAR-Academy, pp.85-103'],
+ [2023,'한웅규','지역혁신을 위한 지역R&D 개선방향','교육개발, 가을호, 한국교육개발원, pp.23-31'],
+ [2020,'한웅규','국가혁신시스템은 코로나19 시대에 올바른 해법을 제공하는가?','Future Horizon+, 44, 과학기술정책연구원, pp.68-77'],
+ [2019,'한웅규','국가미래 설계를 위한 지역주도 과학기술혁신의 한계와 선결과제','Future Horizon+, 43, 과학기술정책연구원, pp.38-43']];
+const AR=[
+ [2016,'Han, U., Asmild, M., Kunc, M.','Regional R&D efficiency in Korea from static and dynamic perspectives','Regional Studies','50(7), 1170-1184'],
+ [2015,'Han, U., Kunc, M.','Philosophical insights in system modelling: an application to the field of innovation system','International Journal of Economics and Business Research','9(4), 437-453']];
+const TH=[
+ [2015,'U.K., Han','An analysis of regional innovation processes using operational research tools: The case of South Korea','Ph.D Thesis, Warwick Business School'],
+ [2008,'U.K., Han','Managerial measures for sustainable development of science parks in the UK and Korea',"Master's Thesis, Warwick University"],
+ [2006,'한웅규','An examination of the relationship between capability and performance of the Korean corporate research institutes','석사 졸업논문, 성균관대학교']];
+/* 영상: {id:유튜브 ID, url:원본 링크, title:제목, meta:설명, thumb:썸네일 파일(선택)} */
+const VIDEOS=[
+ {id:'ts4COgeqIC8',url:'https://youtu.be/ts4COgeqIC8',thumb:'thumbs/v-mbc.jpg',title:'[MBC경남 뉴스파다 지방소생연구소] 2차 공공기관 이전에 관한 생방송 대담',meta:'2026.12.03.'},
+ {id:'SUvKjLbulng',url:'https://youtu.be/SUvKjLbulng?list=PL_WxYY-7AJeNI7JkkIrZTtYx9ccax9cB4',thumb:'thumbs/v-forum458.jpg',title:'[제458회 과학기술정책포럼] 축소사회 대응을 위한 지역혁신 전략',meta:'2024.10.31.'},
+ {id:'D-fYm5IbTBg',url:'https://youtu.be/D-fYm5IbTBg?t=2376',thumb:'thumbs/v-social2024.jpg',title:'[2024년 제1차 사회정책포럼] 교육·과학·산업 혁신이 이끄는 지방시대',meta:'2024.07.03. · 39분 36초부터 재생'},
+ {id:'EgvQ7eX97_g',url:'https://youtu.be/EgvQ7eX97_g?list=PL_WxYY-7AJePZFtNU0iqU2StsdJSiug40',thumb:'thumbs/v-exchange2021.jpg',title:'[2021 STEPI 원내교류회] "제가요?"',meta:'2021.11.24.'}];
+
+
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICO='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="1.5"/><path d="M13.5 6.5V4.5a1 1 0 0 0-1-1h-8a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h2"/></svg>',OK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>';
+const row=(y,title,meta,cite,metaHtml)=>`<li><div class="y num">${y}</div><div><b>${esc(title)}</b><span>${metaHtml||esc(meta)}</span></div><button class="cp" type="button" title="인용 복사" aria-label="인용 복사" data-cite="${esc(cite)}">${ICO}</button></li>`;
+const grp=(name,items)=>`<div class="grp"><h3 class="gh">${name}<small>${items.length}건</small></h3><ul class="refs">${items.join('')}</ul></div>`;
+const match=(q,...f)=>!q||f.join(' ').toLowerCase().includes(q);
+
+const repItems={
+ int:INT.map(r=>({t:r,h:row(r[0],r[2],'',`${r[1]}(${r[0]}), ${r[2]}, ${r[3]}.`,`${esc(r[1])} · <i class="nw">${esc(r[3])}</i>`)})),
+ ext:EXT.map(r=>({t:r,h:row(r[0],r[2],'',`${r[1]}(${r[0]}), ${r[2]}${r[3]?', '+r[3]:''}(발주처: ${r[4]})`,`${esc(r[1])} · <i class="nw">발주처 ${esc(r[4])}</i>`)}))};
+let rf='all';
+const renderRep=()=>{
+ const q=document.getElementById('q-rep').value.trim().toLowerCase();
+ const pick=k=>repItems[k].filter(o=>match(q,...o.t)).map(o=>o.h);
+ let h='';
+ if(rf!=='ext'){const a=pick('int');if(a.length)h+=grp('내부과제',a)}
+ if(rf!=='int'){const a=pick('ext');if(a.length)h+=grp('수탁과제',a)}
+ document.getElementById('rep-out').innerHTML=h||'<p class="none">검색 결과가 없습니다.</p>';
+};
+const pubItems=[
+ ['원고',MS.map(r=>({t:r,h:row(r[0],r[2],r[3],`${r[1]}(${r[0]}), ${r[2]}, ${r[3]}.`)}))],
+ ['학술논문',AR.map(r=>({t:r,h:row(r[0],r[2],'',`${r[1]}(${r[0]}), ${r[2]}, ${r[3]}, ${r[4]}.`,`${esc(r[1])} · <em>${esc(r[3])}</em>, ${esc(r[4])}`)}))],
+ ['학위논문',TH.map(r=>({t:r,h:row(r[0],r[2],r[3],`${r[1]}(${r[0]}), ${r[2]}, ${r[3]}.`)}))]];
+let pf='all';
+const renderPub=()=>{
+ const q=document.getElementById('q-pub').value.trim().toLowerCase();
+ const h=pubItems.filter(([n])=>pf==='all'||pf===n).map(([n,a])=>{const f=a.filter(o=>match(q,...o.t)).map(o=>o.h);return f.length?grp(n,f):''}).join('');
+ document.getElementById('pub-out').innerHTML=h||'<p class="none">검색 결과가 없습니다.</p>';
+};
+const hexSvg='<svg viewBox="0 0 100 87" aria-hidden="true"><polygon points="25,1 75,1 99,43.5 75,86 25,86 1,43.5" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
+const renderVid=()=>{
+ document.getElementById('vid-out').innerHTML=`<div class="vgrid">${VIDEOS.map((v,i)=>`<a class="vc" href="${esc(v.url)}" target="_blank" rel="noopener"><div class="th"><div class="ph">${hexSvg}<span class="num">${String(i+1).padStart(2,'0')}</span></div>${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy" onerror="this.remove()">`:''}<i class="pl" aria-hidden="true"></i></div><div class="cap"><b>${esc(v.title)}</b><span>${esc(v.meta||'')}</span></div></a>`).join('')}</div>`;
+};
+const nRep=INT.length+EXT.length,nPub=MS.length+AR.length+TH.length;
+document.getElementById('c-rep').textContent=nRep;
+document.getElementById('c-pub').textContent=nPub;
+document.getElementById('c-vid').textContent=VIDEOS.length;
+document.getElementById('q-rep').addEventListener('input',renderRep);
+document.getElementById('q-pub').addEventListener('input',renderPub);
+document.querySelectorAll('#seg-pub button').forEach(b=>b.addEventListener('click',()=>{
+ pf=b.dataset.f;document.querySelectorAll('#seg-pub button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPub();}));
+document.querySelectorAll('#seg-rep button').forEach(b=>b.addEventListener('click',()=>{
+ rf=b.dataset.f;document.querySelectorAll('#seg-rep button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderRep();}));
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('.cp');if(!b)return;
+ try{await navigator.clipboard.writeText(b.dataset.cite);b.innerHTML=OK;b.classList.add('ok');b.title='복사됨'}catch(err){b.title='복사 실패'}
+ setTimeout(()=>{b.innerHTML=ICO;b.classList.remove('ok');b.title='인용 복사'},1500);
+});
+renderRep();renderPub();renderVid();
+
+const map=document.getElementById('map');
+const R=[
+ ['서울',1,0],['인천',0,.5],['경기',1,1],['강원',2,.5],
+ ['충남',0,1.5],['세종',1,2],['충북',2,1.5],['경북',3,2],
+ ['전북',0,2.5],['대전',1,3],['대구',2,2.5],['울산',3,3],
+ ['전남광주',0,3.5],['경남',2,3.5],['부산',3,4],['제주',0,5.2]];
+const ix=Object.fromEntries(R.map((o,i)=>[o[0],i]));
+const EXTRA=[['강원','경북'],['전남광주','경남'],['제주','전남광주'],['제주','경남']];
+const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){
+ const W=map.clientWidth,H=map.clientHeight;if(!W||H<50)return;
+ const S=Math.sqrt(3),cols=3,rows=5.2;
+ const r=Math.min((W-8)/(cols*1.5+2),(H-8)/((rows+1)*S));
+ const ox=(W-cols*1.5*r)/2,oy=(H-rows*S*r)/2;
+ const fs=r<34?11.5:r<44?12:13;
+ const P=R.map(([n,c,y])=>({n,x:ox+c*1.5*r,y:oy+y*S*r}));
+ P.forEach(o=>{o.dy=o.y-fs*.85});
+ const L=[];
+ for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){if(Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y)<S*r*1.05)L.push([i,j,0])}
+ EXTRA.forEach(([a,b])=>L.push([ix[a],ix[b],0]));
+ const nb=P.map(()=>[]);L.forEach(([i,j])=>{nb[i].push(j);nb[j].push(i)});
+ const g=r*.94;let s='';
+ P.forEach(o=>{
+  const pts=[0,1,2,3,4,5].map(i=>`${(o.x+g*Math.cos(i*Math.PI/3)).toFixed(1)},${(o.y+g*Math.sin(i*Math.PI/3)).toFixed(1)}`).join(' ');
+  s+=`<polygon points="${pts}" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.2)" stroke-width="1"/>`;
+ });
+ const C={};
+ const ctrl=(i,j)=>{const a=Math.min(i,j),b=Math.max(i,j),k=a+'-'+b;if(C[k])return C[k];
+  const A=P[a],B=P[b],dx=B.x-A.x,dy=B.dy-A.dy,len=Math.hypot(dx,dy),sg=((a*7+b*3)%2)?1:-1,bend=len*.2*sg;
+  return C[k]=[(A.x+B.x)/2-dy/len*bend,(A.dy+B.dy)/2+dx/len*bend]};
+ const seg=(i,j)=>{const c=ctrl(i,j);return `Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${P[j].x.toFixed(1)} ${P[j].dy.toFixed(1)}`};
+ L.forEach(([i,j])=>{
+  const d=`M${P[i].x.toFixed(1)} ${P[i].dy.toFixed(1)}${seg(i,j)}`;
+  s+=`<path d="${d}" fill="none" stroke="#a9d0b5" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/>`;
+  s+=`<path class="flow" d="${d}" fill="none" stroke="#d6ecdc" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 9"/>`;
+ });
+ if(!still){
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  P.forEach((o,i)=>{
+   let cur=i,prev=-1,d=`M${o.x.toFixed(1)} ${o.dy.toFixed(1)}`;
+   for(let h=0;h<4;h++){const opts=nb[cur].filter(k=>k!==prev);const nx=opts[Math.floor(rnd()*opts.length)];prev=cur;cur=nx;d+=seg(prev,cur)}
+   s+=`<circle r="2.3" fill="#ffffff" fill-opacity=".9"><animateMotion dur="${(9+rnd()*4).toFixed(1)}s" begin="-${(rnd()*9).toFixed(1)}s" repeatCount="indefinite" path="${d}"/></circle>`;
+  });
+ }
+ P.forEach(o=>{
+  s+=`<circle cx="${o.x.toFixed(1)}" cy="${o.dy.toFixed(1)}" r="3.2" fill="#a9d0b5" stroke="#1f2e29" stroke-width="1.5"/>`;
+  s+=`<text x="${o.x.toFixed(1)}" y="${(o.y+fs*1.05).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="500" fill="#ffffff" fill-opacity=".9" stroke="#22332d" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" font-family="Pretendard Variable,Pretendard,sans-serif">${o.n}</text>`;
+ });
+ let sv=map.querySelector('svg');
+ if(!sv){sv=document.createElementNS('http://www.w3.org/2000/svg','svg');map.prepend(sv)}
+ sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.style.height=H+'px';sv.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe(map);
+
+const TABS=['about','reports','publications','videos'];
+const tabsBar=document.querySelector('.tabs');
+const show=(id,scroll)=>{
+ if(!TABS.includes(id))id='about';
+ document.body.dataset.tab=id;
+ TABS.forEach(t=>{document.getElementById(t).hidden=t!==id;document.getElementById('t-'+t).setAttribute('aria-selected',t===id)});
+ if(scroll&&tabsBar.getBoundingClientRect().top<=0)window.scrollTo({top:tabsBar.offsetTop});
+};
+TABS.forEach(t=>document.getElementById('t-'+t).addEventListener('click',()=>{
+ if(location.hash!=='#'+t){try{history.replaceState(null,'','#'+t)}catch(e){}}
+ show(t,true);
+}));
+document.querySelector('[role=tablist]').addEventListener('keydown',e=>{
+ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+ const cur=TABS.findIndex(t=>document.getElementById('t-'+t).getAttribute('aria-selected')==='true');
+ const n=TABS[(cur+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length];
+ document.getElementById('t-'+n).click();document.getElementById('t-'+n).focus();
+});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
