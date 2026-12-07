@@ -471,6 +471,10 @@ const R=[
  ['전남광주',0,3.5],['경남',2,3.5],['부산',3,4],['제주',0,5.2]];
 const ix=Object.fromEntries(R.map((o,i)=>[o[0],i]));
 const EXTRA=[['강원','경북'],['전남광주','경남'],['제주','전남광주'],['제주','경남']];
+/* 5극3특: 5극은 권역별 옅은 색, 3특은 점선 테두리. 권역마다 차례로(시계 방향) 물결이 전국으로 퍼짐 */
+const GRP={서울:'cap',인천:'cap',경기:'cap',충남:'cc',세종:'cc',충북:'cc',대전:'cc',경북:'dg',대구:'dg',울산:'dn',부산:'dn',경남:'dn',전남광주:'sw',강원:'gw',전북:'jb',제주:'jj'};
+const GCOL={cap:'#86c3dc',cc:'#86c9a5',dg:'#e6c06e',dn:'#f0976f',sw:'#b6a5e8',gw:'#e9ece8',jb:'#e9ece8',jj:'#e9ece8'};
+const ORDER=['cap','gw','dg','dn','jj','sw','jb','cc'],SPC=['gw','jb','jj'],STEP=2,CYC=ORDER.length*STEP,LIFE=6;
 const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function draw(){
  const W=map.clientWidth,H=map.clientHeight;if(!W||H<50)return;
@@ -478,35 +482,41 @@ function draw(){
  const r=Math.min((W-8)/(cols*1.5+2),(H-8)/((rows+1)*S));
  const ox=(W-cols*1.5*r)/2,oy=(H-rows*S*r)/2;
  const fs=r<22?9.5:r<28?10.5:r<34?11.5:r<44?12:13;
- const P=R.map(([n,c,y])=>({n,x:ox+c*1.5*r,y:oy+y*S*r}));
+ const P=R.map(([n,c,y])=>({n,g:GRP[n],x:ox+c*1.5*r,y:oy+y*S*r}));
  P.forEach(o=>{o.dy=o.y-fs*.85});
  const L=[];
- for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){if(Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y)<S*r*1.05)L.push([i,j,0])}
- EXTRA.forEach(([a,b])=>L.push([ix[a],ix[b],0]));
- const nb=P.map(()=>[]);L.forEach(([i,j])=>{nb[i].push(j);nb[j].push(i)});
- const g=r*.94;let s='';
+ for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){if(Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y)<S*r*1.05)L.push([i,j])}
+ EXTRA.forEach(([a,b])=>L.push([ix[a],ix[b]]));
+ const g=r*.94;let s='',clip='';
  P.forEach(o=>{
   const pts=[0,1,2,3,4,5].map(i=>`${(o.x+g*Math.cos(i*Math.PI/3)).toFixed(1)},${(o.y+g*Math.sin(i*Math.PI/3)).toFixed(1)}`).join(' ');
-  s+=`<polygon points="${pts}" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.2)" stroke-width="1"/>`;
+  clip+=`<polygon points="${pts}"/>`;
+  const sp=SPC.includes(o.g),k=ORDER.indexOf(o.g),base=sp?.05:.14,peak=sp?.16:.32;
+  const st=sp?'stroke="rgba(255,255,255,.55)" stroke-width="1.1" stroke-dasharray="3 2.5"':`stroke="${GCOL[o.g]}" stroke-opacity=".45" stroke-width="1"`;
+  const an=still?'':`<animate attributeName="fill-opacity" dur="${CYC}s" begin="${k*STEP}s" repeatCount="indefinite" keyTimes="0;${(.5/CYC).toFixed(4)};${(1.6/CYC).toFixed(4)};1" values="${base};${peak};${base};${base}"/>`;
+  s+=`<polygon points="${pts}" fill="${sp?'#ffffff':GCOL[o.g]}" fill-opacity="${base}" ${st}>${an}</polygon>`;
  });
+ if(!still){
+  let rmax=0;const org={};
+  ORDER.forEach(k=>{const a=P.filter(o=>o.g===k),cx=a.reduce((t,o)=>t+o.x,0)/a.length,cy=a.reduce((t,o)=>t+o.y,0)/a.length;org[k]=[cx,cy];P.forEach(o=>{rmax=Math.max(rmax,Math.hypot(o.x-cx,o.y-cy)+r)})});
+  s+=`<defs><clipPath id="land">${clip}</clipPath></defs><g clip-path="url(#land)">`;
+  const te=(LIFE/CYC).toFixed(4),t0=(.15/CYC).toFixed(4),rm=rmax.toFixed(0);
+  ORDER.forEach((k,i)=>{const [cx,cy]=org[k];
+   [[0,'.5',1.6],[.7,'.22',1]].forEach(([lag,op,w])=>{
+    s+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="0" fill="none" stroke="${GCOL[k]}" stroke-width="${w}" stroke-opacity="0">`+
+    `<animate attributeName="r" dur="${CYC}s" begin="${i*STEP+lag}s" repeatCount="indefinite" keyTimes="0;${te};1" values="0;${rm};${rm}" calcMode="spline" keySplines="0.2 0.6 0.4 1;0 0 1 1"/>`+
+    `<animate attributeName="stroke-opacity" dur="${CYC}s" begin="${i*STEP+lag}s" repeatCount="indefinite" keyTimes="0;${t0};${te};1" values="0;${op};0;0"/></circle>`;
+   });
+  });
+  s+='</g>';
+ }
  const C={};
  const ctrl=(i,j)=>{const a=Math.min(i,j),b=Math.max(i,j),k=a+'-'+b;if(C[k])return C[k];
   const A=P[a],B=P[b],dx=B.x-A.x,dy=B.dy-A.dy,len=Math.hypot(dx,dy),sg=((a*7+b*3)%2)?1:-1,bend=len*.2*sg;
   return C[k]=[(A.x+B.x)/2-dy/len*bend,(A.dy+B.dy)/2+dx/len*bend]};
- const seg=(i,j)=>{const c=ctrl(i,j);return `Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${P[j].x.toFixed(1)} ${P[j].dy.toFixed(1)}`};
- L.forEach(([i,j])=>{
-  const d=`M${P[i].x.toFixed(1)} ${P[i].dy.toFixed(1)}${seg(i,j)}`;
-  s+=`<path d="${d}" fill="none" stroke="#a9d0b5" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/>`;
-  s+=`<path class="flow" d="${d}" fill="none" stroke="#d6ecdc" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 9"/>`;
+ L.forEach(([i,j])=>{const c=ctrl(i,j);
+  s+=`<path d="M${P[i].x.toFixed(1)} ${P[i].dy.toFixed(1)}Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${P[j].x.toFixed(1)} ${P[j].dy.toFixed(1)}" fill="none" stroke="#a9d0b5" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/>`;
  });
- if(!still){
-  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-  P.forEach((o,i)=>{
-   let cur=i,prev=-1,d=`M${o.x.toFixed(1)} ${o.dy.toFixed(1)}`;
-   for(let h=0;h<4;h++){const opts=nb[cur].filter(k=>k!==prev);const nx=opts[Math.floor(rnd()*opts.length)];prev=cur;cur=nx;d+=seg(prev,cur)}
-   s+=`<circle r="2.3" fill="#ffffff" fill-opacity=".9"><animateMotion dur="${(9+rnd()*4).toFixed(1)}s" begin="-${(rnd()*9).toFixed(1)}s" repeatCount="indefinite" path="${d}"/></circle>`;
-  });
- }
  P.forEach(o=>{
   s+=`<circle cx="${o.x.toFixed(1)}" cy="${o.dy.toFixed(1)}" r="3.2" fill="#a9d0b5" stroke="#1f2e29" stroke-width="1.5"/>`;
   s+=`<text x="${o.x.toFixed(1)}" y="${(o.y+fs*1.05).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="500" fill="#ffffff" fill-opacity=".9" stroke="#22332d" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" font-family="Pretendard Variable,Pretendard,sans-serif">${o.n}</text>`;
