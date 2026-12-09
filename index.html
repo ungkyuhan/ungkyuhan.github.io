@@ -421,6 +421,7 @@ const renderVid=()=>{
  document.getElementById('vid-out').innerHTML=`<div class="vgrid">${VIDEOS.map((v,i)=>`<a class="vc" href="${esc(v.url)}" target="_blank" rel="noopener"><div class="th"><div class="ph">${hexSvg}<span class="num">${String(i+1).padStart(2,'0')}</span></div>${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy" onerror="this.remove()">`:''}<i class="pl" aria-hidden="true"></i></div><div class="cap"><b>${esc(v.title)}</b><span>${esc(v.meta||'')}</span></div></a>`).join('')}</div>`;
 };
 const PRESS=[
+ ['전남매일','2026.12.08','호남 반도체 클러스터 안착, 기반시설·정주 여건 챙겨야','http://www.jndn.com/article.php?aid=1796723558444622001'],
  ['여성신문','2026.12.02','내년부터 지역이 R&D 주도...여성인재 키워야 지역이 산다','https://cp.news.search.daum.net/p/185105479'],
  ['전남매일','2026.11.23','지금이 상무지구 도심융합특구 살릴 적기다','https://cp.news.search.daum.net/p/184631252'],
  ['전남매일','2026.11.18','"광주 상무지구 도심융합특구, 정주·기반시설 서둘러라"','https://cp.news.search.daum.net/p/184489983'],
