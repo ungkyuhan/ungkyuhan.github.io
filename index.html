@@ -284,7 +284,14 @@ i.nw{font-style:normal;white-space:nowrap}
 
 <style>
 .vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}
-.vc{display:block;text-decoration:none}.cap .tnr{font-family:"Times New Roman",Times,"Liberation Serif",serif;font-style:italic}
+.vc{display:block;text-decoration:none}
+#vmodal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:24px}
+#vmodal[hidden]{display:none}
+.vm-box{position:relative;width:min(1100px,100%)}
+.vm-frame{aspect-ratio:16/9;background:#000}
+.vm-frame iframe{width:100%;height:100%;border:0;display:block}
+.vm-x{position:absolute;right:0;top:-44px;width:40px;height:40px;border:0;background:none;color:#fff;font-size:34px;line-height:1;cursor:pointer}
+.vm-x:focus-visible{outline:2px solid #fff}.cap .tnr{font-family:"Times New Roman",Times,"Liberation Serif",serif;font-style:italic}
 .vc:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 .th{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--navy)}
 .th::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 240px at 80% 20%,color-mix(in srgb,var(--acc) 45%,transparent),transparent 70%)}
@@ -328,6 +335,7 @@ i.nw{font-style:normal;white-space:nowrap}
     <div id="vid-out"></div>
   </div>
 </div></section>
+<div id="vmodal" hidden role="dialog" aria-modal="true" aria-label="영상 재생"><div class="vm-box"><button type="button" class="vm-x" aria-label="닫기">&times;</button><div class="vm-frame"></div></div></div>
 </main>
 
 <style>
@@ -377,7 +385,7 @@ const VIDEOS=[
  {id:'ts4COgeqIC8',url:'https://youtu.be/ts4COgeqIC8',thumb:'thumbs/v-mbc.jpg',title:'[MBC경남 뉴스파다] 2차 공공기관 이전 생방송 대담',meta:'2026.12.03.'},
  {id:'yOE9ygDVi64',url:'https://www.youtube.com/watch?v=yOE9ygDVi64',thumb:'thumbs/v-spod30.jpg',title:'[SPOD Cast] 30화 "축소사회 대응을 위한 지역과학기술혁신 방안"',meta:'2026.12.01.'},
  {id:'SUvKjLbulng',url:'https://youtu.be/SUvKjLbulng?list=PL_WxYY-7AJeNI7JkkIrZTtYx9ccax9cB4',thumb:'thumbs/v-forum458.jpg',title:'[제458회 과학기술정책포럼] 축소사회 대응을 위한 지역혁신 전략',meta:'2024.10.31.'},
- {id:'D-fYm5IbTBg',url:'https://youtu.be/D-fYm5IbTBg?t=2376',thumb:'thumbs/v-social2024.jpg',title:'[2024년 제1차 사회정책포럼] 교육·과학·산업 혁신이 이끄는 지방시대 "지방소멸 대응을 위한 N-helix 전략"',meta:'2024.07.03. · 39분 36초부터 재생'},
+ {id:'D-fYm5IbTBg',url:'https://youtu.be/D-fYm5IbTBg?t=2376',start:2376,end:7565,thumb:'thumbs/v-social2024.jpg',title:'[2024년 제1차 사회정책포럼] 교육·과학·산업 혁신이 이끄는 지방시대 "지방소멸 대응을 위한 N-helix 전략"',meta:'2024.07.03. · 39분 36초~2시간 6분 5초 구간 재생'},
  {id:'EgvQ7eX97_g',url:'https://youtu.be/EgvQ7eX97_g?list=PL_WxYY-7AJePZFtNU0iqU2StsdJSiug40',thumb:'thumbs/v-exchange2021.jpg',title:'[2021 STEPI 원내교류회] "제가요?"',meta:'2021.11.24.'}];
 
 
@@ -415,7 +423,7 @@ const renderPub=()=>{
 };
 const hexSvg='<svg viewBox="0 0 100 87" aria-hidden="true"><polygon points="25,1 75,1 99,43.5 75,86 25,86 1,43.5" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
 const renderVid=()=>{
- document.getElementById('vid-out').innerHTML=`<div class="vgrid">${VIDEOS.map((v,i)=>`<a class="vc" href="${esc(v.url)}" target="_blank" rel="noopener"><div class="th"><div class="ph">${hexSvg}<span class="num">${String(i+1).padStart(2,'0')}</span></div>${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy" onerror="this.remove()">`:''}<i class="pl" aria-hidden="true"></i></div><div class="cap"><b>${esc(v.title).replace(/N-helix/g,'<i class="tnr">N-helix</i>')}</b><span>${esc(v.meta||'')}</span></div></a>`).join('')}</div>`;
+ document.getElementById('vid-out').innerHTML=`<div class="vgrid">${VIDEOS.map((v,i)=>`<a class="vc" href="${esc(v.url)}" target="_blank" rel="noopener"${v.end?` data-i="${i}"`:''}><div class="th"><div class="ph">${hexSvg}<span class="num">${String(i+1).padStart(2,'0')}</span></div>${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy" onerror="this.remove()">`:''}<i class="pl" aria-hidden="true"></i></div><div class="cap"><b>${esc(v.title).replace(/N-helix/g,'<i class="tnr">N-helix</i>')}</b><span>${esc(v.meta||'')}</span></div></a>`).join('')}</div>`;
 };
 const PRESS=[
  ['전남매일','2026.12.08','호남 반도체 클러스터 안착, 기반시설·정주 여건 챙겨야','http://www.jndn.com/article.php?aid=1796723558444622001'],
@@ -468,6 +476,13 @@ document.addEventListener('click',async e=>{
  setTimeout(()=>{b.innerHTML=ICO;b.classList.remove('ok');b.title='인용 복사'},1500);
 });
 renderRep();renderPub();renderVid();
+(()=>{const m=document.getElementById('vmodal'),f=m.querySelector('.vm-frame');let back=null;
+ const close=()=>{m.hidden=true;f.innerHTML='';document.body.style.overflow='';if(back)back.focus();};
+ document.getElementById('vid-out').addEventListener('click',e=>{const a=e.target.closest('a.vc[data-i]');if(!a)return;const v=VIDEOS[+a.dataset.i];if(!v||!v.id)return;e.preventDefault();back=a;
+  f.innerHTML=`<iframe src="https://www.youtube.com/embed/${encodeURIComponent(v.id)}?start=${v.start||0}&end=${v.end}&autoplay=1&rel=0" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  m.hidden=false;document.body.style.overflow='hidden';m.querySelector('.vm-x').focus();});
+ m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.vm-x'))close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close();});})();
 
 const map=document.getElementById('map');
 const R=[
