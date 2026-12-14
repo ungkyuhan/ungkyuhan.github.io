@@ -419,7 +419,7 @@ const renderVid=()=>{
  document.getElementById('vid-out').innerHTML=`<div class="vgrid">${VIDEOS.map((v,i)=>`<a class="vc" href="${esc(v.url)}" target="_blank" rel="noopener"><div class="th"><div class="ph">${hexSvg}<span class="num">${String(i+1).padStart(2,'0')}</span></div>${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy" onerror="this.remove()">`:''}<i class="pl" aria-hidden="true"></i></div><div class="cap"><b>${esc(v.title).replace(/N-helix/g,'<i class="tnr">N-helix</i>')}</b><span>${esc(v.meta||'')}</span></div></a>`).join('')}</div>`;
 };
 const PRESS=[
- ['헤드라인제주','2026.12.14','제주미래전략포럼 17일 개최...과기원 연합캠페스 추진 방향 논의','https://www.headlinejeju.co.kr/news/articleView.html?idxno=603809'],
+ ['헤드라인제주','2026.12.14','제주미래전략포럼 17일 개최...과기원 연합캠퍼스 추진 방향 논의','https://www.headlinejeju.co.kr/news/articleView.html?idxno=603809'],
  ['브릿지경제','2026.12.11','산업연, 김송년 실장 5극3특 방향 지역투자 조성·지역 인재양성·산학연 성장거점 조성 제시','https://www.viva100.com/article/20261211500698'],
  ['전남매일','2026.12.08','호남 반도체 클러스터 안착, 기반시설·정주 여건 챙겨야','http://www.jndn.com/article.php?aid=1796723558444622001'],
  ['여성신문','2026.12.02','내년부터 지역이 R&D 주도...여성인재 키워야 지역이 산다','https://cp.news.search.daum.net/p/185105479'],
