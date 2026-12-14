@@ -343,6 +343,10 @@ i.nw{font-style:normal;white-space:nowrap}
 .foot .since{margin-left:1.4em;white-space:nowrap}.foot .since i{font-family:"Times New Roman",Times,"Liberation Serif",serif;font-style:italic;font-size:1.08em}.foot .vt{margin-left:1.4em}
 .foot .visits[hidden]{display:none}
 .foot .note{max-width:1180px;margin:10px auto 0;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.5)}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,.ct .v{-webkit-user-select:text;user-select:text}
+img,a{-webkit-user-drag:none}
+@media print{body>*{display:none!important}body::before{content:"이 페이지는 인쇄할 수 없습니다. https://ungkyuhan.github.io/";display:block;padding:40px;font-size:16px}}
 .mirror{background:#8a1c1c;color:#fff;padding:12px max(5vw,20px);font-size:14px;font-weight:600;text-align:center}.mirror a{color:#fff}
 </style>
 <footer class="foot"><p class="copy"><span>© 2026 한웅규(Anthony Han). All rights reserved.<span class="since"><i>since</i> 2026.12.</span></span><span class="visits" id="visits" hidden aria-label="방문자 수">오늘 <span id="v-d">0</span><span class="vt">누적 <span id="v-t">0</span></span></span></p>
@@ -583,7 +587,7 @@ show(location.hash.slice(1));
  if(/github\.io$/.test(location.hostname)){run('hit');setInterval(()=>{if(!document.hidden)run('get')},60000)}
 }
 
-/* 정보 보호: ① 연락처 복원 ② 복제·삽입 페이지 경고 ③ 긴 글 복사 시 출처 표기
+/* 정보 보호: ① 연락처 복원 ② 복제·삽입 페이지 경고 ③ 선택·복사·우클릭·끌기·저장·인쇄 차단
    도메인을 바꾸면 HOME과 OK 목록을 함께 고칠 것 */
 {
  const HOME='https://ungkyuhan.github.io/',OK=['ungkyuhan.github.io','localhost','127.0.0.1',''];
@@ -595,13 +599,18 @@ show(location.hash.slice(1));
   w.innerHTML='이 페이지는 원본이 아닌 복제·삽입된 화면일 수 있습니다. 공식 홈페이지: <a href="'+HOME+'" target="_blank" rel="noopener">ungkyuhan.github.io</a>';
   document.body.prepend(w);
  }
- document.addEventListener('copy',e=>{
-  if(e.target.closest&&e.target.closest('input,textarea'))return;
-  const t=String(window.getSelection()||'');
-  if(t.length<150||!e.clipboardData)return;
-  e.clipboardData.setData('text/plain',t+'\n\n출처: 한웅규 연구위원 홈페이지 ('+HOME+')');
-  e.preventDefault();
- });
+ /* 복사 차단: 검색창 입력, 연락처(전화·이메일), '인용 복사' 버튼만 예외 */
+ const FREE='input,textarea,.ct .v';
+ const inFree=n=>{n=n&&(n.nodeType===1?n:n.parentElement);return !!(n&&n.closest&&n.closest(FREE))};
+ const selFree=()=>{const g=window.getSelection();return !!g&&g.rangeCount>0&&!g.isCollapsed&&inFree(g.anchorNode)&&inFree(g.focusNode)};
+ ['copy','cut'].forEach(t=>document.addEventListener(t,e=>{if(inFree(e.target)||selFree())return;e.preventDefault();if(e.clipboardData)e.clipboardData.setData('text/plain','')},true));
+ document.addEventListener('contextmenu',e=>{if(!inFree(e.target))e.preventDefault()},true);
+ document.addEventListener('dragstart',e=>{if(!inFree(e.target))e.preventDefault()},true);
+ document.addEventListener('selectstart',e=>{if(!inFree(e.target))e.preventDefault()},true);
+ document.addEventListener('keydown',e=>{
+  if(!(e.ctrlKey||e.metaKey))return;const k=(e.key||'').toLowerCase();
+  if(['s','u','p'].includes(k)||(['c','x','a'].includes(k)&&!inFree(e.target)&&!selFree()))e.preventDefault();
+ },true);
 }
 </script>
 </body>
