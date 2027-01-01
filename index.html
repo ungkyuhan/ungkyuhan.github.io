@@ -344,6 +344,7 @@ i.nw{font-style:normal;white-space:nowrap}
 .tk .pl{width:72px;height:72px;margin:-36px 0 0 -36px}.tk .pl::after{left:29px;top:24px;border-width:12px 0 12px 19px}
 .tk video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 .tk .th .dur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:600;padding:3px 8px;border-radius:4px;font-variant-numeric:tabular-nums}
+.tk .cap b small{font-size:.84em;font-weight:inherit;white-space:nowrap}
 </style>
 <section class="panel" id="talks" role="tabpanel" aria-labelledby="t-talks" hidden><div class="wrap">
   <div class="sec">
@@ -403,9 +404,11 @@ const TH=[
  [2015,'U.K., Han','An analysis of regional innovation processes using operational research tools: The case of South Korea','Ph.D Thesis, Warwick Business School'],
  [2010,'U.K., Han','Managerial measures for sustainable development of science parks in the UK and Korea',"Master's Thesis, Warwick University"],
  [2006,'한웅규','An examination of the relationship between capability and performance of the Korean corporate research institutes','석사 졸업논문, 성균관대학교']];
-/* 발표자료: {hls:영상 재생목록(.m3u8), thumb:썸네일 파일, title:'[행사명] 제목', meta:날짜, dur:길이} */
+/* 발표자료: {hls:영상 재생목록(.m3u8), thumb:썸네일 파일, title:'[행사명] 제목', meta:날짜, dur:길이, note:제목 끝에 작게 붙는 표기(선택, 예: '미발표')} */
 const TALKS=[
- {hls:'talks/jnforum-2027/index.m3u8',thumb:'thumbs/p-jnforum2027.jpg',title:'[전남광주 산업육성전략 포럼] 전남광주통합특별시의 지속가능한 산업성장을 위한 혁신전략: 위기와 기회',meta:'2027.01.14.',dur:'17:06'}];
+ {hls:'talks/jnforum-2027/index.m3u8',thumb:'thumbs/p-jnforum2027.jpg',title:'[전남광주 산업육성전략 포럼] 전남광주통합특별시의 지속가능한 산업성장을 위한 혁신전략: 위기와 기회',meta:'2027.01.14.',dur:'17:06'},
+ {hls:'talks/womenst-2026/index.m3u8',thumb:'thumbs/p-womenst2026.jpg',title:'[2026 대한민국여성과학기술인대회] 「지역주도 과학기술혁신 촉진에 관한 법률안」의 시사점과 여성과학기술인의 기대역할',meta:'2026.12.02.',dur:'2:57'},
+ {hls:'talks/stepi-2026-08/index.m3u8',thumb:'thumbs/p-stepi202608.jpg',title:'[수시연구-2026-08] 5극3특 혁신생태계 활성화를 위한 지역과학기술 지원 거버넌스 설계 연구: 비수도권 지역을 중심으로',note:'미발표',dur:'20:54'}];
 /* 영상: {id:유튜브 ID, url:원본 링크, title:제목, meta:설명, thumb:썸네일 파일(선택)} */
 const VIDEOS=[
  {id:'ts4COgeqIC8',url:'https://youtu.be/ts4COgeqIC8',thumb:'thumbs/v-mbc.jpg',title:'[MBC경남 뉴스파다] 2차 공공기관 이전 생방송 대담',meta:'2026.12.03.'},
@@ -453,7 +456,7 @@ const renderVid=()=>{
  document.getElementById('vid-out').innerHTML=`<div class="vgrid">${VIDEOS.map((v,i)=>`<a class="vc" href="${esc(v.url)}" target="_blank" rel="noopener"><div class="th"><div class="ph">${hexSvg}<span class="num">${String(i+1).padStart(2,'0')}</span></div>${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy" onerror="this.remove()">`:''}<i class="pl" aria-hidden="true"></i></div><div class="cap"><b>${esc(v.title).replace(/N-helix/g,'<i class="tnr">N-helix</i>')}</b><span>${esc(v.meta||'')}</span></div></a>`).join('')}</div>`;
 };
 const renderTalk=()=>{
- document.getElementById('talk-out').innerHTML=`<div class="vgrid one">${TALKS.map((v,i)=>`<div class="vc tk"><button class="th" type="button" data-talk="${i}" aria-label="영상 재생: ${esc(v.title)}"><span class="ph">${hexSvg}<span class="num">${String(i+1).padStart(2,'0')}</span></span>${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy" onerror="this.remove()">`:''}<i class="pl" aria-hidden="true"></i>${v.dur?`<span class="dur">${esc(v.dur)}</span>`:''}</button><div class="cap"><b>${esc(v.title)}</b><span>${esc(v.meta||'')}</span></div></div>`).join('')}</div>`;
+ document.getElementById('talk-out').innerHTML=`<div class="vgrid one">${TALKS.map((v,i)=>`<div class="vc tk"><button class="th" type="button" data-talk="${i}" aria-label="영상 재생: ${esc(v.title)}${v.note?` (${esc(v.note)})`:''}"><span class="ph">${hexSvg}<span class="num">${String(i+1).padStart(2,'0')}</span></span>${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy" onerror="this.remove()">`:''}<i class="pl" aria-hidden="true"></i>${v.dur?`<span class="dur">${esc(v.dur)}</span>`:''}</button><div class="cap"><b>${esc(v.title)}${v.note?` <small>(${esc(v.note)})</small>`:''}</b>${v.meta?`<span>${esc(v.meta)}</span>`:''}</div></div>`).join('')}</div>`;
 };
 /* 재생: hls.js(저장소에 포함, 재생할 때만 불러옴)로 재생하고, 지원하지 않는 기기(아이폰 등)는 브라우저가 HLS를 직접 재생 */
 let hlsLib;
