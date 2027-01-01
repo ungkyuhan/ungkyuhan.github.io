@@ -27,9 +27,9 @@
    COLOUR 짙은 녹회색 표지, 흰 지면, 탭마다 토지이용계획도 색(녹지·주거·농지·공업)
    TYPE Noto Serif KR(제목·숫자) + Pretendard(본문), 크기 4단계
    LAYOUT 표지(초상·이름·지도·지표) → 탭 → 좌측 소제목 열 + 우측 본문 열 */
-:root{color-scheme:light dark;--paper:light-dark(#ffffff,#111513);--ink:light-dark(#1b1f1c,#e9ece8);--mute:light-dark(#5c625d,#9ba39c);--line:light-dark(#e3e5e0,#262d29);--navy:light-dark(#1f2e29,#131d19);--serif:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;--sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;--c-about:light-dark(#2f6b4f,#86c9a5);--c-reports:light-dark(#ad4f2b,#f0976f);--c-publications:light-dark(#946519,#e6c06e);--c-press:light-dark(#2a6a86,#86c3dc);--c-videos:light-dark(#5a4889,#b6a5e8);--acc:var(--c-about);--soft:color-mix(in srgb,var(--acc) 8%,var(--paper))}
+:root{color-scheme:light dark;--paper:light-dark(#ffffff,#111513);--ink:light-dark(#1b1f1c,#e9ece8);--mute:light-dark(#5c625d,#9ba39c);--line:light-dark(#e3e5e0,#262d29);--navy:light-dark(#1f2e29,#131d19);--serif:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;--sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;--c-about:light-dark(#2f6b4f,#86c9a5);--c-reports:light-dark(#ad4f2b,#f0976f);--c-publications:light-dark(#946519,#e6c06e);--c-press:light-dark(#2a6a86,#86c3dc);--c-videos:light-dark(#5a4889,#b6a5e8);--c-talks:light-dark(#a23a5e,#f0a3be);--acc:var(--c-about);--soft:color-mix(in srgb,var(--acc) 8%,var(--paper))}
 :root[data-theme=light]{color-scheme:light}
-body[data-tab=reports]{--acc:var(--c-reports)}body[data-tab=publications]{--acc:var(--c-publications)}body[data-tab=press]{--acc:var(--c-press)}body[data-tab=videos]{--acc:var(--c-videos)}
+body[data-tab=reports]{--acc:var(--c-reports)}body[data-tab=publications]{--acc:var(--c-publications)}body[data-tab=press]{--acc:var(--c-press)}body[data-tab=videos]{--acc:var(--c-videos)}body[data-tab=talks]{--acc:var(--c-talks)}
 body{--soft:color-mix(in srgb,var(--acc) 8%,var(--paper))}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -108,7 +108,7 @@ a{color:inherit}
 <style>
 .tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 max(5vw,20px)}
 .tabs .wrap{display:flex;align-items:flex-end;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:12px}
-#t-about{--c:var(--c-about)}#t-reports{--c:var(--c-reports)}#t-publications{--c:var(--c-publications)}#t-press{--c:var(--c-press)}#t-videos{--c:var(--c-videos)}
+#t-about{--c:var(--c-about)}#t-reports{--c:var(--c-reports)}#t-publications{--c:var(--c-publications)}#t-press{--c:var(--c-press)}#t-videos{--c:var(--c-videos)}#t-talks{--c:var(--c-talks)}
 .tabs button{flex:none;display:flex;align-items:center;gap:9px;background:none;border:0;color:var(--mute);font-family:inherit;font-size:16px;font-weight:600;padding:0 18px;min-height:50px;cursor:pointer;border-radius:6px 6px 0 0;margin-bottom:-1px;transition:background .2s,color .2s}
 .tabs button::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--c);flex:none}
 .tabs button:hover{color:var(--ink);background:color-mix(in srgb,var(--c) 9%,transparent)}
@@ -135,6 +135,7 @@ a{color:inherit}
   <button role="tab" id="t-publications" aria-controls="publications" aria-selected="false">기타 출판물<small id="c-pub"></small></button>
   <button role="tab" id="t-press" aria-controls="press" aria-selected="false">언론보도<small id="c-press"></small></button>
   <button role="tab" id="t-videos" aria-controls="videos" aria-selected="false">관련 영상<small id="c-vid"></small></button>
+  <button role="tab" id="t-talks" aria-controls="talks" aria-selected="false">발표자료<small id="c-talk"></small></button>
 </div></nav>
 
 <style>
@@ -333,6 +334,23 @@ i.nw{font-style:normal;white-space:nowrap}
     <div id="vid-out"></div>
   </div>
 </div></section>
+
+<style>
+/* 발표자료: 관련 영상과 같은 카드(제목, 날짜), 영상은 이 페이지 안에서 재생 */
+.vgrid.one{grid-template-columns:minmax(0,1fr);max-width:880px}
+.tk .th{display:block;width:100%;padding:0;border:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.tk .th:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.tk .th:hover img{transform:scale(1.03)}.tk .th:hover .pl{background:var(--acc);border-color:var(--acc)}
+.tk .pl{width:72px;height:72px;margin:-36px 0 0 -36px}.tk .pl::after{left:29px;top:24px;border-width:12px 0 12px 19px}
+.tk video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.tk .th .dur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:600;padding:3px 8px;border-radius:4px;font-variant-numeric:tabular-nums}
+</style>
+<section class="panel" id="talks" role="tabpanel" aria-labelledby="t-talks" hidden><div class="wrap">
+  <div class="sec">
+    <div class="side"><h2>발표자료</h2></div>
+    <div id="talk-out"></div>
+  </div>
+</div></section>
 </main>
 
 <style>
@@ -385,6 +403,9 @@ const TH=[
  [2015,'U.K., Han','An analysis of regional innovation processes using operational research tools: The case of South Korea','Ph.D Thesis, Warwick Business School'],
  [2010,'U.K., Han','Managerial measures for sustainable development of science parks in the UK and Korea',"Master's Thesis, Warwick University"],
  [2006,'한웅규','An examination of the relationship between capability and performance of the Korean corporate research institutes','석사 졸업논문, 성균관대학교']];
+/* 발표자료: {hls:영상 재생목록(.m3u8), thumb:썸네일 파일, title:'[행사명] 제목', meta:날짜, dur:길이} */
+const TALKS=[
+ {hls:'talks/jnforum-2027/index.m3u8',thumb:'thumbs/p-jnforum2027.jpg',title:'[전남광주 산업육성전략 포럼] 전남광주통합특별시의 지속가능한 산업성장을 위한 혁신전략: 위기와 기회',meta:'2027.01.14.',dur:'17:06'}];
 /* 영상: {id:유튜브 ID, url:원본 링크, title:제목, meta:설명, thumb:썸네일 파일(선택)} */
 const VIDEOS=[
  {id:'ts4COgeqIC8',url:'https://youtu.be/ts4COgeqIC8',thumb:'thumbs/v-mbc.jpg',title:'[MBC경남 뉴스파다] 2차 공공기관 이전 생방송 대담',meta:'2026.12.03.'},
@@ -431,6 +452,24 @@ const hexSvg='<svg viewBox="0 0 100 87" aria-hidden="true"><polygon points="25,1
 const renderVid=()=>{
  document.getElementById('vid-out').innerHTML=`<div class="vgrid">${VIDEOS.map((v,i)=>`<a class="vc" href="${esc(v.url)}" target="_blank" rel="noopener"><div class="th"><div class="ph">${hexSvg}<span class="num">${String(i+1).padStart(2,'0')}</span></div>${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy" onerror="this.remove()">`:''}<i class="pl" aria-hidden="true"></i></div><div class="cap"><b>${esc(v.title).replace(/N-helix/g,'<i class="tnr">N-helix</i>')}</b><span>${esc(v.meta||'')}</span></div></a>`).join('')}</div>`;
 };
+const renderTalk=()=>{
+ document.getElementById('talk-out').innerHTML=`<div class="vgrid one">${TALKS.map((v,i)=>`<div class="vc tk"><button class="th" type="button" data-talk="${i}" aria-label="영상 재생: ${esc(v.title)}"><span class="ph">${hexSvg}<span class="num">${String(i+1).padStart(2,'0')}</span></span>${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy" onerror="this.remove()">`:''}<i class="pl" aria-hidden="true"></i>${v.dur?`<span class="dur">${esc(v.dur)}</span>`:''}</button><div class="cap"><b>${esc(v.title)}</b><span>${esc(v.meta||'')}</span></div></div>`).join('')}</div>`;
+};
+/* 재생: hls.js(저장소에 포함, 재생할 때만 불러옴)로 재생하고, 지원하지 않는 기기(아이폰 등)는 브라우저가 HLS를 직접 재생 */
+let hlsLib;
+const loadHls=()=>hlsLib||(hlsLib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/hls.light.min.js';s.onload=()=>ok(window.Hls);s.onerror=()=>{hlsLib=null;no()};document.head.appendChild(s)}));
+const playTalk=async btn=>{
+ const v=TALKS[+btn.dataset.talk];if(!v)return;
+ const el=document.createElement('video');el.controls=true;el.playsInline=true;el.preload='metadata';el.poster=v.thumb||'';el.setAttribute('aria-label',v.title);
+ const fail=()=>{const p=document.createElement('p');p.className='none';p.textContent='영상을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';el.replaceWith(p)};
+ btn.replaceWith(el);
+ const direct=()=>{if(!el.canPlayType('application/vnd.apple.mpegurl'))return fail();el.src=v.hls;el.addEventListener('error',fail,{once:true});el.play().catch(()=>{})};
+ let Hls;try{Hls=await loadHls()}catch(e){}
+ if(!Hls||!Hls.isSupported())return direct();
+ const h=new Hls({maxBufferLength:30});h.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal){h.destroy();fail()}});
+ h.loadSource(v.hls);h.attachMedia(el);h.on(Hls.Events.MANIFEST_PARSED,()=>el.play().catch(()=>{}));
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-talk]');if(b)playTalk(b)});
 const PRESS=[
  ['헤드라인제주','2026.12.18','제주 과학기술 인재 정착시키려면..."초광역 공동연구 확대해야"','https://www.headlinejeju.co.kr/news/articleView.html?idxno=604082'],
  ['헤드라인제주','2026.12.14','제주미래전략포럼 17일 개최...과기원 연합캠퍼스 추진 방향 논의','https://www.headlinejeju.co.kr/news/articleView.html?idxno=603809'],
@@ -470,6 +509,7 @@ const nRep=INT.length+EXT.length,nPub=MS.length+AR.length+TH.length;
 document.getElementById('c-rep').textContent=nRep;
 document.getElementById('c-pub').textContent=nPub;
 document.getElementById('c-vid').textContent=VIDEOS.length;
+document.getElementById('c-talk').textContent=TALKS.length;
 document.getElementById('c-press').textContent=PRESS.length;
 document.getElementById('q-press').addEventListener('input',renderPress);
 renderPress();
@@ -484,7 +524,7 @@ document.addEventListener('click',async e=>{
  try{await navigator.clipboard.writeText(b.dataset.cite);b.innerHTML=OK;b.classList.add('ok');b.title='복사됨'}catch(err){b.title='복사 실패'}
  setTimeout(()=>{b.innerHTML=ICO;b.classList.remove('ok');b.title='인용 복사'},1500);
 });
-renderRep();renderPub();renderVid();
+renderRep();renderPub();renderVid();renderTalk();
 
 const map=document.getElementById('map');
 const R=[
@@ -550,10 +590,11 @@ function draw(){
 }
 const ro=new ResizeObserver(draw);ro.observe(map);
 
-const TABS=['about','reports','publications','press','videos'];
+const TABS=['about','reports','publications','press','videos','talks'];
 const tabsBar=document.querySelector('.tabs');
 const show=(id,scroll)=>{
  if(!TABS.includes(id))id='about';
+ if(id!=='talks')document.querySelectorAll('#talks video').forEach(v=>v.pause());
  document.body.dataset.tab=id;
  TABS.forEach(t=>{document.getElementById(t).hidden=t!==id;document.getElementById('t-'+t).setAttribute('aria-selected',t===id)});
  if(scroll&&tabsBar.getBoundingClientRect().top<=0)window.scrollTo({top:tabsBar.offsetTop});
